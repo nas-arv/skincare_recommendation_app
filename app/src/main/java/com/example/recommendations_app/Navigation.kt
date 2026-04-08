@@ -1,2 +1,53 @@
 package com.example.recommendations_app
 
+import androidx.compose.runtime.Composable
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.recommendations_app.ui.screens.DashboardScreen
+import com.example.recommendations_app.ui.screens.PopularIngredientsScreen
+import com.example.recommendations_app.ui.screens.QuestionnaireScreen
+import com.example.recommendations_app.ui.screens.RoutineBasicsScreen
+import com.example.recommendations_app.ui.screens.SafetyContraindicationsScreen
+import com.example.recommendations_app.ui.screens.SkinConcernsScreen
+
+object Routes {
+    const val Dashboard = "dashboard"
+    const val Questionnaire = "questionnaire"
+    const val ProductEntry = "product_entry"
+    const val BrowseProducts = "browse_products"
+    const val PopularIngredients = "popular_ingredients"
+    const val SkinConcerns = "skin_concerns"
+    const val RoutineBasics = "routine_basics"
+    const val SafetyContraindications = "safety_contraindications"
+}
+
+@Composable
+fun MainNavigation() {
+    val navController = rememberNavController()
+    val onBack: () -> Unit = { navController.popBackStack() }
+
+    NavHost(navController = navController, startDestination = Routes.Dashboard) {
+        composable(Routes.Dashboard) {
+            // pass navigation function to dashboard
+            DashboardScreen(
+                onNavigate = { route -> navController.navigate(route) }
+            )
+        } //todo: apply the onBack function (onBack = onBack)
+        composable(Routes.Questionnaire) {
+            QuestionnaireScreen()
+        }
+        composable(Routes.PopularIngredients) {
+            PopularIngredientsScreen()
+        }
+        composable(Routes.SkinConcerns) {
+            SkinConcernsScreen()
+        }
+        composable(Routes.RoutineBasics) {
+            RoutineBasicsScreen()
+        }
+        composable(Routes.SafetyContraindications) {
+            SafetyContraindicationsScreen()
+        }
+    }
+}

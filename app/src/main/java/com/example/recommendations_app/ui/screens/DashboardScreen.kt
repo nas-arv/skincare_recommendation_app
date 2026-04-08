@@ -8,15 +8,18 @@ import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import com.example.recommendations_app.Routes
 import com.example.recommendations_app.ui.components.DashboardButton
 import com.example.recommendations_app.ui.components.SectionHeader
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DashboardScreen() {
+fun DashboardScreen(onNavigate: (String) -> (Unit )) {
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
 
@@ -43,7 +46,6 @@ fun DashboardScreen() {
                 )
             }
         ) { paddingValues ->
-            // This is your scrollable content
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
@@ -51,21 +53,31 @@ fun DashboardScreen() {
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(24.dp)
             ) {
-                // SECTION 1: RECOMMENDATIONS
+                // section 1: recs
                 item {
-                    SectionHeader("Recommendations")
-                    DashboardButton("New Questionnaire", Icons.AutoMirrored.Filled.Assignment) { /* Action */ }
-                    DashboardButton("New Product Entry", Icons.Default.AddCircle) { /* Action */ }
-                    DashboardButton("Browse Products", Icons.Default.Search) { /* Action */ }
+                    SectionHeader("Recommendations") // todo: fill the rest of the buttons routes
+                    DashboardButton("New Questionnaire", Icons.AutoMirrored.Filled.Assignment) {
+                        onNavigate(Routes.Questionnaire)
+                    }
+                    DashboardButton("New Product Entry", Icons.Default.AddCircle) {  }
+                    DashboardButton("Browse Products", Icons.Default.Search) {  }
                 }
 
-                // SECTION 2: WIKI
+                // section 2: wiki
                 item {
                     SectionHeader("Skin Wiki")
-                    DashboardButton("Routine Basics", Icons.AutoMirrored.Filled.List) { /* Action */ }
-                    DashboardButton("Skin Concerns", Icons.Default.Face) { /* Action */ }
-                    DashboardButton("Popular Ingredients", Icons.Default.Science) { /* Action */ }
-                    DashboardButton("Safety & Contraindications", Icons.Default.Warning) { /* Action */ }
+                    DashboardButton("Routine Basics", Icons.AutoMirrored.Filled.List) {
+                        onNavigate(Routes.RoutineBasics)
+                    }
+                    DashboardButton("Skin Concerns", Icons.Default.Face) {
+                        onNavigate(Routes.SkinConcerns)
+                    }
+                    DashboardButton("Popular Ingredients", Icons.Default.Science) {
+                        onNavigate(Routes.PopularIngredients)
+                    }
+                    DashboardButton("Safety & Contraindications", Icons.Default.Warning) {
+                        onNavigate(Routes.SafetyContraindications)
+                    }
                 }
             }
         }
