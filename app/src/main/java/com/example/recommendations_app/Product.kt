@@ -1,16 +1,17 @@
 package com.example.recommendations_app
 
-import androidx.room.Entity
-import androidx.room.PrimaryKey
+import kotlinx.serialization.Serializable
 
-@Entity
+@Serializable
 data class Product(
-    @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
-    val name: String,
-    val type: String,
-    val description: String,
+    val product_name: String,
+    val brand_name: String,
+    val rating: Float,
+    val size: String,
     val ingredients: String,
-    val img: String,
-    val highlights: String
+    val price_usd: Int,
+    val highlights: String,
+    val secondary_category: String
+    //@SerialName("image_url") val imageUrl: String
 )

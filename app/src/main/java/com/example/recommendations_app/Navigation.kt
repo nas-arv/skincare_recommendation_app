@@ -1,9 +1,12 @@
 package com.example.recommendations_app
 
 import androidx.compose.runtime.Composable
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.recommendations_app.ProductViewModel
+import com.example.recommendations_app.ui.screens.BrowseProductsScreen
 import com.example.recommendations_app.ui.screens.DashboardScreen
 import com.example.recommendations_app.ui.screens.PopularIngredientsScreen
 import com.example.recommendations_app.ui.screens.QuestionnaireScreen
@@ -20,6 +23,8 @@ object Routes {
     const val SkinConcerns = "skin_concerns"
     const val RoutineBasics = "routine_basics"
     const val SafetyContraindications = "safety_contraindications"
+    const val ProductPreview = "product_preview"
+    const val RecommendationResults = "recommendation_results"
 }
 
 @Composable
@@ -49,5 +54,19 @@ fun MainNavigation() {
         composable(Routes.SafetyContraindications) {
             SafetyContraindicationsScreen()
         }
+        composable(Routes.BrowseProducts) {
+            val viewModel: ProductViewModel = viewModel()
+            BrowseProductsScreen(viewModel = viewModel)
+        }
+        composable(Routes.ProductEntry) {
+            //todo
+        }
+        composable(Routes.ProductPreview) {
+            //todo: will be clickable from the browsing screen
+        }
+        composable(Routes.RecommendationResults) {
+            //todo: will be clickable from the questionnaire
+        }
+
     }
 }

@@ -60,7 +60,9 @@ fun DashboardScreen(onNavigate: (String) -> (Unit )) {
                         onNavigate(Routes.Questionnaire)
                     }
                     DashboardButton("New Product Entry", Icons.Default.AddCircle) {  }
-                    DashboardButton("Browse Products", Icons.Default.Search) {  }
+                    DashboardButton("Browse Products", Icons.Default.Search) {
+                        onNavigate(Routes.BrowseProducts)
+                    }
                 }
 
                 // section 2: wiki
