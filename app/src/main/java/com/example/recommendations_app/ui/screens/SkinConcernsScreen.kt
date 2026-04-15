@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -14,10 +15,11 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SkinConcernsScreen() {
+fun SkinConcernsScreen(onBackClick: () -> Unit) {
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
     val scrollState = rememberLazyListState()
+    var selectedTabIndex by remember { mutableIntStateOf(0) }
 
     val skinConcerns = listOf( //todo: add more skin concerns
         SkinConcern("Acne","Acne can be caused by excess oil, bacteria, clogged pores, hormonal changes, medical conditions, and other factors." +
@@ -40,77 +42,61 @@ fun SkinConcernsScreen() {
         )
     )
 
-    ModalNavigationDrawer(
-        drawerState = drawerState,
-        drawerContent = {
-            ModalDrawerSheet {
-                Text("Your Local Profile", modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.headlineSmall)
-                NavigationDrawerItem(label = { Text("Profile Settings") }, selected = false, onClick = { /* Navigate to Profile */ })
-                NavigationDrawerItem(label = { Text("Data & Export") }, selected = false, onClick = { /* Navigate to Export */ })
-                NavigationDrawerItem(label = { Text("App Settings") }, selected = false, onClick = { /* Navigate to Settings */ })
-            }
-        }
-    ) {
-        Scaffold(
-            topBar = {
-                Column {
-                    CenterAlignedTopAppBar(
-                        title = { Text("Skin Concerns Wiki") },
-                        navigationIcon = {
-                            IconButton(onClick = { scope.launch { drawerState.open() } }) {
-                                Icon(Icons.Default.Menu, contentDescription = "Menu")
-                            }
+    Scaffold(
+        topBar = {
+            Column {
+                CenterAlignedTopAppBar(
+                    title = { Text("Skin Concerns Wiki") },
+                    navigationIcon = {
+                        IconButton(onClick = onBackClick) { //for going back
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                         }
-                    )
-                    // sticky tabs for quick navigation
-                    ScrollableTabRow(
-                        selectedTabIndex = 0,
-                        edgePadding = 16.dp,
-                        containerColor = MaterialTheme.colorScheme.surface,
-                        divider = {}
-                    ) {
-                        skinConcerns.forEachIndexed { index, ingredient ->
-                            Tab(
-                                selected = false,
-                                onClick = {
-                                    scope.launch { scrollState.animateScrollToItem(index + 1) }
-                                },
-                                text = { Text(ingredient.name) }
-                            )
-                        }
+                    }
+                )
+                // sticky tabs for quick navigation
+                ScrollableTabRow(
+                    selectedTabIndex = selectedTabIndex, //for having the selected tab underlined
+                    edgePadding = 16.dp,
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    divider = {}
+                ) {
+                    skinConcerns.forEachIndexed { index, ingredient ->
+                        Tab(
+                            selected = selectedTabIndex == index,
+                            onClick = {
+                                selectedTabIndex = index
+                                scope.launch { scrollState.animateScrollToItem(index + 1) }
+                            },
+                            text = { Text(ingredient.name) }
+                        )
                     }
                 }
             }
-        ) { paddingValues ->
-            LazyColumn(
-                state = scrollState,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues)
-                    .padding(horizontal = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(24.dp)
-            ) {
-                item {
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        "Common Skincare Concerns",
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        "Learn a few things about common skincare concerns.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                // wiki sections
-                items(skinConcerns.size) { index ->
-                    val item = skinConcerns[index]
-                    ConcernSection(item)
-                }
-
-                item { Spacer(modifier = Modifier.height(100.dp)) }
+        }
+    ) { paddingValues ->
+        LazyColumn(
+            state = scrollState,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+                .padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(24.dp)
+        ) {
+            item {
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    "Learn a few things about common skincare concerns.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
+            // wiki sections
+            items(skinConcerns.size) { index ->
+                val item = skinConcerns[index]
+                ConcernSection(item)
+            }
+
+            item { Spacer(modifier = Modifier.height(100.dp)) }
         }
     }
 }

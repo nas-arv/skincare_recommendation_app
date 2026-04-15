@@ -4,6 +4,9 @@ plugins {
 
     //ksp
     id("com.google.devtools.ksp")
+
+    //serialization
+    kotlin("plugin.serialization")
 }
 
 android {
@@ -86,4 +89,8 @@ dependencies {
 
     //serialization
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
+
+    //paging
+    implementation("androidx.paging:paging-runtime:3.3.0")
+    implementation("androidx.paging:paging-compose:3.3.0")
 }

@@ -30,7 +30,7 @@ object Routes {
 @Composable
 fun MainNavigation() {
     val navController = rememberNavController()
-    val onBack: () -> Unit = { navController.popBackStack() }
+    val onBackClick: () -> Unit = { navController.popBackStack() }
 
     NavHost(navController = navController, startDestination = Routes.Dashboard) {
         composable(Routes.Dashboard) {
@@ -40,23 +40,36 @@ fun MainNavigation() {
             )
         } //todo: apply the onBack function (onBack = onBack)
         composable(Routes.Questionnaire) {
-            QuestionnaireScreen()
+            QuestionnaireScreen(
+                onBackClick = { navController.popBackStack() }
+            )
         }
         composable(Routes.PopularIngredients) {
-            PopularIngredientsScreen()
+            PopularIngredientsScreen(
+                onBackClick = { navController.popBackStack() }
+            )
         }
         composable(Routes.SkinConcerns) {
-            SkinConcernsScreen()
+            SkinConcernsScreen(
+                onBackClick = { navController.popBackStack() }
+            )
         }
         composable(Routes.RoutineBasics) {
-            RoutineBasicsScreen()
+            RoutineBasicsScreen(
+                onBackClick = { navController.popBackStack() }
+            )
         }
         composable(Routes.SafetyContraindications) {
-            SafetyContraindicationsScreen()
+            SafetyContraindicationsScreen(
+                onBackClick = { navController.popBackStack() }
+            )
         }
         composable(Routes.BrowseProducts) {
             val viewModel: ProductViewModel = viewModel()
-            BrowseProductsScreen(viewModel = viewModel)
+            BrowseProductsScreen(
+                viewModel = viewModel,
+                onBackClick = { navController.popBackStack() }
+            )
         }
         composable(Routes.ProductEntry) {
             //todo
