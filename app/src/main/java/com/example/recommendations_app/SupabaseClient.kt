@@ -8,6 +8,6 @@ object SupabaseClient {
         supabaseUrl = "https://vlafvbxgxyllevzuhrei.supabase.co",
         supabaseKey = "sb_publishable_3HwqVeNl5nQV-_H6Kb-H8w_EiC4UQd7"
     ) {
-        install(Postgrest) // This is the module for Database interactions
+        install(Postgrest)
     }
 }

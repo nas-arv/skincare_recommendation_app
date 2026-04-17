@@ -69,7 +69,7 @@ fun BrowseProductsScreen(viewModel: ProductViewModel = viewModel(), onBackClick:
             //content section
             Box(modifier = Modifier.weight(1f)) {
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(1),
+                    columns = GridCells.Fixed(1), //change to 2 if add pictures
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.fillMaxSize()
@@ -77,7 +77,12 @@ fun BrowseProductsScreen(viewModel: ProductViewModel = viewModel(), onBackClick:
                     items(count = pagingItems.itemCount) { index ->
                         val product = pagingItems[index]
                         if (product != null) {
-                            ProductCard(product = product)
+                            ProductCard(
+                                product = product,
+//                                onClick = {
+//                                  todo: to go to product preview
+//                                }
+                            )
                         }
                     }
                 }
@@ -85,7 +90,7 @@ fun BrowseProductsScreen(viewModel: ProductViewModel = viewModel(), onBackClick:
                 //if there is an error
                 if (pagingItems.loadState.refresh is LoadState.NotLoading && pagingItems.itemCount == 0) {
                     Text(
-                        text = "No products found.",
+                        text = "No products found",
                         modifier = Modifier.align(Alignment.Center),
                         style = MaterialTheme.typography.bodyLarge
                     )

@@ -33,6 +33,7 @@ class ProductViewModel() : ViewModel() {
             }.flow
         }
         .cachedIn(viewModelScope)
+
     fun fetchProducts() {
         viewModelScope.launch {
             val response = supabase.from("products")
@@ -45,5 +46,13 @@ class ProductViewModel() : ViewModel() {
     fun onSearchQueryChange(newQuery: String) {
         searchQuery = newQuery
         _searchFlow.value = newQuery
+    }
+
+    //for previewing selected product from browse products
+    var selectedProduct by mutableStateOf<Product?>(null)
+        private set
+
+    fun selectedProduct(product: Product) {
+        selectedProduct = product
     }
 }

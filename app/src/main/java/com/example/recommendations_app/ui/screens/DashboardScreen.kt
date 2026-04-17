@@ -27,10 +27,13 @@ fun DashboardScreen(onNavigate: (String) -> (Unit )) {
         drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet {
-                Text("Your Local Profile", modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.headlineSmall)
+                Text("Your Account", modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.headlineSmall)
                 NavigationDrawerItem(label = { Text("Profile Settings") }, selected = false, onClick = { /* Navigate to Profile */ })
-                NavigationDrawerItem(label = { Text("Data & Export") }, selected = false, onClick = { /* Navigate to Export */ })
+                NavigationDrawerItem(label = { Text("Recommendation History") }, selected = false, onClick = { /* Navigate to Settings */ })
+                NavigationDrawerItem(label = { Text("Favorites") }, selected = false, onClick = { /* Navigate to Settings */ })
+                NavigationDrawerItem(label = { Text("Export Data") }, selected = false, onClick = { /* Navigate to Export */ })
                 NavigationDrawerItem(label = { Text("App Settings") }, selected = false, onClick = { /* Navigate to Settings */ })
+                NavigationDrawerItem(label = { Text("Logout") }, selected = false, onClick = { /* Navigate to Settings */ })
             }
         }
     ) {
@@ -59,7 +62,9 @@ fun DashboardScreen(onNavigate: (String) -> (Unit )) {
                     DashboardButton("New Questionnaire", Icons.AutoMirrored.Filled.Assignment) {
                         onNavigate(Routes.Questionnaire)
                     }
-                    DashboardButton("New Product Entry", Icons.Default.AddCircle) {  }
+                    DashboardButton("New Product Entry", Icons.Default.AddCircle) {
+                        onNavigate(Routes.ProductEntry)
+                    }
                     DashboardButton("Browse Products", Icons.Default.Search) {
                         onNavigate(Routes.BrowseProducts)
                     }
