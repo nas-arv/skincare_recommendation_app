@@ -39,9 +39,10 @@ fun MainNavigation() {
             DashboardScreen(
                 onNavigate = { route -> navController.navigate(route) }
             )
-        } //todo: apply the onBack function (onBack = onBack)
+        }
         composable(Routes.Questionnaire) {
             QuestionnaireScreen(
+                onNavigate = { route -> navController.navigate(route) },
                 onBackClick = { navController.popBackStack() }
             )
         }

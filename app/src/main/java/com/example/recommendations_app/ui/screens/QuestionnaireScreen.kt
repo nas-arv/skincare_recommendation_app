@@ -19,18 +19,25 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.recommendations_app.Product
+import com.example.recommendations_app.ProductRecommendation
+import com.example.recommendations_app.Questionnaire
+import com.example.recommendations_app.RecommendationsResponse
+import com.example.recommendations_app.RetrofitClient
+import com.example.recommendations_app.Routes
 import com.example.recommendations_app.ui.components.AppDropdown
+import retrofit2.Call
+import retrofit2.Response
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun QuestionnaireScreen(onBackClick: () -> Unit) {
+fun QuestionnaireScreen(onNavigate: (String) -> (Unit ), onBackClick: () -> Unit) {
     var skinTone by remember { mutableStateOf("") }
     var skinType by remember { mutableStateOf("") }
     var productType by remember { mutableStateOf("") }
     var skinConcerns by remember { mutableStateOf("") }
     var ingredientPreference by remember { mutableStateOf("") }
     var priceRange by remember { mutableFloatStateOf(50f) }
-    var ethicalPreference by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -135,26 +142,13 @@ fun QuestionnaireScreen(onBackClick: () -> Unit) {
                 }
             }
 
-            // ethical concerns
-            // todo: how connect with actual cruelty free label?
-            item {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text("Prioritize Cruelty-Free/Vegan?", style = MaterialTheme.typography.titleMedium)
-                    Switch(
-                        checked = ethicalPreference,
-                        onCheckedChange = { ethicalPreference = it }
-                    )
-                }
-            }
-
             // submit button
+            // todo: logic for viewing the top 5 in the results screen
             item {
                 Button(
-                    onClick = { /* todo with recommender */ },
+                    onClick = {
+                        onNavigate(Routes.RecommendationResults)
+                    },
                     modifier = Modifier.fillMaxWidth(),
                     shape = MaterialTheme.shapes.medium
                 ) {
@@ -165,12 +159,24 @@ fun QuestionnaireScreen(onBackClick: () -> Unit) {
     }
 }
 
-// questionnaire contents:
-// skin tone
-// skin type
-// skin concerns
-// ethical concerns
-// ingredient preference
-// price range
-// product type to receive
-// show: top 5 of specific product
+private fun postData(
+    survey: Questionnaire,
+    onSuccess: (List<ProductRecommendation>) -> Unit,
+    onError: (String) -> Unit
+) {
+    RetrofitClient.instance.getRecommendations(survey).enqueue(object : retrofit2.Callback<RecommendationsResponse> {
+        override fun onResponse(call: retrofit2.Call<RecommendationsResponse>, response: retrofit2.Response<RecommendationsResponse>) {
+            if (response.isSuccessful && response.body()?.status == "success") {
+                response.body()?.recommendations?.let { onSuccess(it) }
+
+            } else {
+                onError("Error: ${response.code()}")
+            }
+        }
+
+        override fun onFailure(call: retrofit2.Call<RecommendationsResponse>, t: Throwable) {
+            onError("Network failure: ${t.localizedMessage}")
+        }
+    })
+}
+

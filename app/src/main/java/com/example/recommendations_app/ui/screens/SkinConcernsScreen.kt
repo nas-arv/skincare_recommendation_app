@@ -16,7 +16,6 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SkinConcernsScreen(onBackClick: () -> Unit) {
-    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
     val scrollState = rememberLazyListState()
     var selectedTabIndex by remember { mutableIntStateOf(0) }
