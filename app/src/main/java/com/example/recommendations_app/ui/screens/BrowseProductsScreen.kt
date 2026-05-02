@@ -78,7 +78,7 @@ fun BrowseProductsScreen(viewModel: ProductViewModel = viewModel(), onBackClick:
                         val product = pagingItems[index]
                         if (product != null) {
                             ProductCard(
-                                product = product,
+                                product = product
 //                                onClick = {
 //                                  todo: to go to product preview
 //                                }

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -31,13 +32,13 @@ import retrofit2.Response
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun QuestionnaireScreen(onNavigate: (String) -> (Unit ), onBackClick: () -> Unit) {
+fun QuestionnaireScreen(onNavigate: (String) -> (Unit), onBackClick: () -> Unit) {
     var skinTone by remember { mutableStateOf("") }
     var skinType by remember { mutableStateOf("") }
     var productType by remember { mutableStateOf("") }
     var skinConcerns by remember { mutableStateOf("") }
-    var ingredientPreference by remember { mutableStateOf("") }
     var priceRange by remember { mutableFloatStateOf(50f) }
+    var isLoading by remember { mutableStateOf((false)) }
 
     Scaffold(
         topBar = {
@@ -48,7 +49,7 @@ fun QuestionnaireScreen(onNavigate: (String) -> (Unit ), onBackClick: () -> Unit
                     titleContentColor = MaterialTheme.colorScheme.primary,
                 ),
                 navigationIcon = {
-                    IconButton(onClick = onBackClick) { //for going back
+                    IconButton(onClick = onBackClick) { // for going back
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
                 }
@@ -105,27 +106,17 @@ fun QuestionnaireScreen(onNavigate: (String) -> (Unit ), onBackClick: () -> Unit
                 )
             }
 
-            // skin concerns
+            // skin preferences and concerns
             item {
                 AppDropdown(
-                    label = "Skin Concerns",
-                    options = listOf("insert concerns"), //todo insert concerns according to dataset
-                    selectedOption = skinConcerns,
-                    onOptionSelected = { skinConcerns = it }
-                )
-            }
-
-            // ingredient preference
-            item {
-                AppDropdown(
-                    label = "Preferred Ingredients",
+                    label = "Skin Concerns and Preferred Ingredients",
                     options = listOf("Hyaluronic Acid", "Retinol", "Vitamin C", "Niacinamide", "Collagen",
                         "AHA/Glycolic Acid", "Salicylic Acid", "Lactic Acid", "Squalane", "Urea", "Peptides",
                         "Without Sulfates SLS & SLES", "Fragrance Free",
                         "Oil Free", "Without Silicones", "Without Parabens", "Without Phthalates",
                         "Without Mineral Oil", "Without Oxybenzone"),
-                    selectedOption = ingredientPreference,
-                    onOptionSelected = { ingredientPreference = it }
+                    selectedOption = skinConcerns,
+                    onOptionSelected = { skinConcerns = it }
                 )
             }
 
@@ -147,12 +138,30 @@ fun QuestionnaireScreen(onNavigate: (String) -> (Unit ), onBackClick: () -> Unit
             item {
                 Button(
                     onClick = {
-                        onNavigate(Routes.RecommendationResults)
+                        val survey = Questionnaire(skinTone, skinType,
+                            productType, skinConcerns, priceRange)
+
+                        postData(
+                            survey = survey,
+                            onSuccess = { products ->
+                                isLoading = false
+                                onNavigate(Routes.RecommendationResults) },
+                            onError = { errorMessage ->
+                                isLoading = false
+                                println(errorMessage)}
+                        )
                     },
+                    enabled = !isLoading && skinTone.isNotEmpty() && skinType.isNotEmpty()
+                            && productType.isNotEmpty() && skinConcerns.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth(),
                     shape = MaterialTheme.shapes.medium
                 ) {
-                    Text("Find Top 5 Products")
+                    if (isLoading) {
+                        CircularProgressIndicator(modifier = Modifier.size(24.dp), color = MaterialTheme.colorScheme.onPrimary)
+                    }
+                    else {
+                        Text("Find My Top 5 Products")
+                    }
                 }
             }
         }

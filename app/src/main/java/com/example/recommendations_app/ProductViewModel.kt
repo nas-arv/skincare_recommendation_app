@@ -48,7 +48,7 @@ class ProductViewModel() : ViewModel() {
         _searchFlow.value = newQuery
     }
 
-    //for previewing selected product from browse products
+    //todo: for previewing selected product from browse products
     var selectedProduct by mutableStateOf<Product?>(null)
         private set
 
