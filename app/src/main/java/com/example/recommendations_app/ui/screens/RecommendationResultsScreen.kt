@@ -1,7 +1,5 @@
 package com.example.recommendations_app.ui.screens
 
-import android.R
-import android.widget.Button
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,8 +31,7 @@ import com.example.recommendations_app.Routes
 @Composable
 fun RecommendationResultsScreen(
     onNavigate: (String) -> (Unit),
-    recommendations: List<ProductRecommendation>,
-    onBackClick: () -> Unit
+    recommendations: List<ProductRecommendation>
 ) {
     Scaffold(
         topBar = {

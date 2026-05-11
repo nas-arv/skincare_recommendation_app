@@ -20,10 +20,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.recommendations_app.Product
 import com.example.recommendations_app.ProductRecommendation
+import com.example.recommendations_app.ProductViewModel
 import com.example.recommendations_app.Questionnaire
 import com.example.recommendations_app.RecommendationsResponse
+import com.example.recommendations_app.ResultViewModel
 import com.example.recommendations_app.RetrofitClient
 import com.example.recommendations_app.Routes
 import com.example.recommendations_app.ui.components.AppDropdown
@@ -32,7 +35,7 @@ import retrofit2.Response
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun QuestionnaireScreen(onNavigate: (String) -> (Unit), onBackClick: () -> Unit) {
+fun QuestionnaireScreen(viewModel: ResultViewModel = viewModel(), onNavigate: (String) -> (Unit), onBackClick: () -> Unit) {
     var skinTone by remember { mutableStateOf("") }
     var skinType by remember { mutableStateOf("") }
     var productType by remember { mutableStateOf("") }
@@ -138,12 +141,14 @@ fun QuestionnaireScreen(onNavigate: (String) -> (Unit), onBackClick: () -> Unit)
             item {
                 Button(
                     onClick = {
+                        isLoading = true
                         val survey = Questionnaire(skinTone, skinType,
                             productType, skinConcerns, priceRange)
 
                         postData(
                             survey = survey,
                             onSuccess = { products ->
+                                viewModel.recommendationResults = products
                                 isLoading = false
                                 onNavigate(Routes.RecommendationResults) },
                             onError = { errorMessage ->
@@ -151,13 +156,17 @@ fun QuestionnaireScreen(onNavigate: (String) -> (Unit), onBackClick: () -> Unit)
                                 println(errorMessage)}
                         )
                     },
+                    // button disabled while loading to prevent double clicking
                     enabled = !isLoading && skinTone.isNotEmpty() && skinType.isNotEmpty()
                             && productType.isNotEmpty() && skinConcerns.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth(),
                     shape = MaterialTheme.shapes.medium
                 ) {
                     if (isLoading) {
-                        CircularProgressIndicator(modifier = Modifier.size(24.dp), color = MaterialTheme.colorScheme.onPrimary)
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(24.dp),
+                            color = MaterialTheme.colorScheme.onPrimary
+                        )
                     }
                     else {
                         Text("Find My Top 5 Products")

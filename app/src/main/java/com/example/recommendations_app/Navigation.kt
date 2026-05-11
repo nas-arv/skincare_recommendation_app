@@ -12,6 +12,7 @@ import com.example.recommendations_app.ui.screens.PopularIngredientsScreen
 import com.example.recommendations_app.ui.screens.ProductEntryScreen
 import com.example.recommendations_app.ui.screens.ProductPreviewScreen
 import com.example.recommendations_app.ui.screens.QuestionnaireScreen
+import com.example.recommendations_app.ui.screens.RecommendationResultsScreen
 import com.example.recommendations_app.ui.screens.RoutineBasicsScreen
 import com.example.recommendations_app.ui.screens.SafetyContraindicationsScreen
 import com.example.recommendations_app.ui.screens.SkinConcernsScreen
@@ -41,7 +42,10 @@ fun MainNavigation() {
             )
         }
         composable(Routes.Questionnaire) {
+            val viewModel: ResultViewModel = viewModel()
+
             QuestionnaireScreen(
+                viewModel = viewModel,
                 onNavigate = { route -> navController.navigate(route) },
                 onBackClick = { navController.popBackStack() }
             )
@@ -90,7 +94,9 @@ fun MainNavigation() {
 //            ) todo: fix for navigation from browse
         }
         composable(Routes.RecommendationResults) {
-            //todo: will be clickable from the questionnaire
+//            RecommendationResultsScreen(
+//                onNavigate = { route -> navController.navigate(route) }
+//            )
         }
 
     }
