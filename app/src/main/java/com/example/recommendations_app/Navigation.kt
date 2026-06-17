@@ -94,9 +94,12 @@ fun MainNavigation() {
 //            ) todo: fix for navigation from browse
         }
         composable(Routes.RecommendationResults) {
-//            RecommendationResultsScreen(
-//                onNavigate = { route -> navController.navigate(route) }
-//            )
+            val viewModel: ResultViewModel = viewModel()
+
+            RecommendationResultsScreen(
+                viewModel = viewModel,
+                onNavigate = { route -> navController.navigate(route) }
+            )
         }
 
     }

@@ -24,14 +24,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.recommendations_app.ProductRecommendation
+import com.example.recommendations_app.ResultViewModel
 import com.example.recommendations_app.Routes
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RecommendationResultsScreen(
+    viewModel: ResultViewModel = viewModel(),
     onNavigate: (String) -> (Unit),
-    recommendations: List<ProductRecommendation>
 ) {
     Scaffold(
         topBar = {
@@ -44,7 +46,7 @@ fun RecommendationResultsScreen(
             )
         }
     ) { innerPadding ->
-        if (recommendations.isEmpty()) {
+        if (viewModel.recommendationResults.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text("Sorry, no recommendations were found. Try taking the questionnaire again?")
             }
@@ -65,7 +67,7 @@ fun RecommendationResultsScreen(
                     )
                 }
 
-                items(recommendations) { product ->
+                items(viewModel.recommendationResults) { product ->
                     ResultCard(product)
                 }
             }
