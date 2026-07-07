@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.launch
-
+//todo: will be modified due to switching communication with db
 class ProductViewModel() : ViewModel() {
     var products by mutableStateOf<List<Product>>(emptyList())
 
