@@ -99,11 +99,13 @@ fun QuestionnaireScreen(viewModel: ResultViewModel = viewModel(), onNavigate: (S
             item {
                 AppDropdown(
                     label = "Products you're looking for",
-                    options = listOf("Moisturizers", "Face Wash & Cleansers", "Face Serums",
-                        "Face Oils", "Mists & Essences", "Toners", "Eye Creams & Treatments",
-                        "Face Masks", "Makeup Removers", "Face Sunscreen", "Body Sunscreen",
-                        "Exfoliators", "Blemish & Acne Treatments", "Facial Peels", "BB & CC Creams",
-                        "Night Creams", "Decollete & Neck Creams", "Other"),
+//                    options = listOf("Moisturizers", "Face Wash & Cleansers", "Face Serums",
+//                        "Face Oils", "Mists & Essences", "Toners", "Eye Creams & Treatments",
+//                        "Face Masks", "Makeup Removers", "Face Sunscreen", "Body Sunscreen",
+//                        "Exfoliators", "Blemish & Acne Treatments", "Facial Peels", "BB & CC Creams",
+//                        "Night Creams", "Decollete & Neck Creams", "Other"),
+                    options = listOf("Body Care", "Cleansers", "Eye Care", "Lip Balms & Treatments, " +
+                            "Masks", "Moisturizers", "Self Tanners", "Sunscreen", "Treatments", "Skincare"),
                     selectedOption = productType,
                     onOptionSelected = { productType = it }
                 )
@@ -183,11 +185,17 @@ private fun postData(
     onError: (String) -> Unit
 ) {
     RetrofitClient.instance.getRecommendations(survey).enqueue(object : retrofit2.Callback<RecommendationsResponse> {
-        override fun onResponse(call: retrofit2.Call<RecommendationsResponse>, response: retrofit2.Response<RecommendationsResponse>) {
+        override fun onResponse(call: Call<RecommendationsResponse>, response: Response<RecommendationsResponse>) {
+            val errorBody = response.errorBody()?.string() // time to debug lol
+            val rawJson = response.body()
+
+            println("Response code: ${response.code()}")
+            println("Is body null? ${rawJson == null}")
+
             if (response.isSuccessful && response.body()?.status == "success") {
                 response.body()?.recommendations?.let { onSuccess(it) }
-
             } else {
+                println("Full error: $errorBody")
                 onError("Error: ${response.code()}")
             }
         }

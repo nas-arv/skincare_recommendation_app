@@ -33,6 +33,7 @@ object Routes {
 @Composable
 fun MainNavigation() {
     val navController = rememberNavController()
+    val recsViewModel: ResultViewModel = viewModel()
 
     NavHost(navController = navController, startDestination = Routes.Dashboard) {
         composable(Routes.Dashboard) {
@@ -42,10 +43,8 @@ fun MainNavigation() {
             )
         }
         composable(Routes.Questionnaire) {
-            val viewModel: ResultViewModel = viewModel()
-
             QuestionnaireScreen(
-                viewModel = viewModel,
+                viewModel = recsViewModel,
                 onNavigate = { route -> navController.navigate(route) },
                 onBackClick = { navController.popBackStack() }
             )
@@ -94,9 +93,10 @@ fun MainNavigation() {
 //            ) todo: fix for navigation from browse
         }
         composable(Routes.RecommendationResults) {
-//            RecommendationResultsScreen(
-//                onNavigate = { route -> navController.navigate(route) }
-//            )
+            RecommendationResultsScreen(
+                viewModel = recsViewModel,
+                onNavigate = { route -> navController.navigate(route) }
+            )
         }
 
     }

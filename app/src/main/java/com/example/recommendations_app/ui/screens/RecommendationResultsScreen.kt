@@ -24,15 +24,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.recommendations_app.ProductRecommendation
+import com.example.recommendations_app.ResultViewModel
 import com.example.recommendations_app.Routes
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RecommendationResultsScreen(
+    viewModel: ResultViewModel = viewModel(),
     onNavigate: (String) -> (Unit),
-    recommendations: List<ProductRecommendation>
 ) {
+    println("Debug: Received list size = ${viewModel.recommendationResults.size}")
+
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
@@ -44,39 +48,43 @@ fun RecommendationResultsScreen(
             )
         }
     ) { innerPadding ->
-        if (recommendations.isEmpty()) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("Sorry, no recommendations were found. Try taking the questionnaire again?")
-            }
-
-        } else {
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding)
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                item {
-                    Text(
-                        text = "Based on what you selected, the recommended products are:",
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-
-                items(recommendations) { product ->
-                    ResultCard(product)
-                }
-            }
-        }
-        Spacer(modifier = Modifier.height(16.dp))
-        Button(
-            onClick = { onNavigate(Routes.Dashboard) },
-            modifier = Modifier.fillMaxWidth(),
-            shape = MaterialTheme.shapes.medium
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(16.dp)
         ) {
-            Text("Back to Dashboard")
+            if (viewModel.recommendationResults.isEmpty()) {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text("Sorry, no recommendations were found. Try taking the questionnaire again?")
+                }
+
+            } else {
+                LazyColumn(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    item {
+                        Text(
+                            text = "Based on what you selected, the recommended products are:",
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
+                    items(viewModel.recommendationResults) { product ->
+                        ResultCard(product)
+                    }
+                }
+            }
+            Spacer(modifier = Modifier.height(16.dp))
+            Button(
+                onClick = { onNavigate(Routes.Dashboard) },
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.medium
+            ) {
+                Text("Back to Dashboard")
+            }
         }
     }
 }

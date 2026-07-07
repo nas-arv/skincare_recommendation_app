@@ -20,7 +20,10 @@ import com.example.recommendations_app.ProductViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BrowseProductsScreen(viewModel: ProductViewModel = viewModel(), onBackClick: () -> Unit) {
+fun BrowseProductsScreen(
+    viewModel: ProductViewModel = viewModel(),
+    onBackClick: () -> Unit
+) {
     val pagingItems = viewModel.productPager.collectAsLazyPagingItems()
 
     Scaffold(
