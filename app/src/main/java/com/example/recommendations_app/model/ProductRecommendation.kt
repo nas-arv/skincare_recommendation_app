@@ -1,4 +1,4 @@
-package com.example.recommendations_app
+package com.example.recommendations_app.model
 
 data class ProductRecommendation(
     val product_name: String,

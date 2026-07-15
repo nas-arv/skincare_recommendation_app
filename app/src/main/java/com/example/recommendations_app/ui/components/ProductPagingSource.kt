@@ -2,7 +2,7 @@ package com.example.recommendations_app.ui.components
 
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
-import com.example.recommendations_app.Product
+import com.example.recommendations_app.model.Product
 import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.postgrest.query.Columns
 

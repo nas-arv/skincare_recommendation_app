@@ -1,4 +1,4 @@
-package com.example.recommendations_app
+package com.example.recommendations_app.model
 
 data class Questionnaire(
     val skin_tone: String,
@@ -7,5 +7,3 @@ data class Questionnaire(
     val highlights: String,
     val price_usd: Float
 )
-
-// for posting the user's answers to get response

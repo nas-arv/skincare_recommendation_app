@@ -5,17 +5,21 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.recommendations_app.ProductViewModel
+import com.example.recommendations_app.ui.viewmodel.ProductViewModel
 import com.example.recommendations_app.ui.screens.BrowseProductsScreen
 import com.example.recommendations_app.ui.screens.DashboardScreen
+import com.example.recommendations_app.ui.screens.LoginScreen
 import com.example.recommendations_app.ui.screens.PopularIngredientsScreen
 import com.example.recommendations_app.ui.screens.ProductEntryScreen
 import com.example.recommendations_app.ui.screens.ProductPreviewScreen
 import com.example.recommendations_app.ui.screens.QuestionnaireScreen
 import com.example.recommendations_app.ui.screens.RecommendationResultsScreen
+import com.example.recommendations_app.ui.screens.RegisterScreen
 import com.example.recommendations_app.ui.screens.RoutineBasicsScreen
 import com.example.recommendations_app.ui.screens.SafetyContraindicationsScreen
 import com.example.recommendations_app.ui.screens.SkinConcernsScreen
+import com.example.recommendations_app.ui.viewmodel.ResultViewModel
+import com.example.recommendations_app.ui.viewmodel.UserViewModel
 
 object Routes {
     const val Dashboard = "dashboard"
@@ -28,12 +32,15 @@ object Routes {
     const val SafetyContraindications = "safety_contraindications"
     const val ProductPreview = "product_preview/{productId}"
     const val RecommendationResults = "recommendation_results"
+    const val Login = "login"
+    const val Register = "register"
 }
 
 @Composable
 fun MainNavigation() {
     val navController = rememberNavController()
     val recsViewModel: ResultViewModel = viewModel()
+    val usersViewModel: UserViewModel = viewModel()
 
     NavHost(navController = navController, startDestination = Routes.Dashboard) {
         composable(Routes.Dashboard) {
@@ -98,6 +105,19 @@ fun MainNavigation() {
                 onNavigate = { route -> navController.navigate(route) }
             )
         }
-
+        composable(Routes.Login) {
+            LoginScreen(
+                viewModel = usersViewModel,
+                onNavigate = { route -> navController.navigate(route) },
+                onBackClick = { navController.popBackStack() }
+            )
+        }
+        composable(Routes.Register) {
+            RegisterScreen(
+                viewModel = usersViewModel,
+                onNavigate = { route -> navController.navigate(route) },
+                onBackClick = { navController.popBackStack() }
+            )
+        }
     }
 }

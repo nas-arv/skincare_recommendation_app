@@ -2,7 +2,6 @@ package com.example.recommendations_app.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -17,20 +16,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.recommendations_app.Product
-import com.example.recommendations_app.ProductRecommendation
-import com.example.recommendations_app.ProductViewModel
-import com.example.recommendations_app.Questionnaire
-import com.example.recommendations_app.RecommendationsResponse
-import com.example.recommendations_app.ResultViewModel
-import com.example.recommendations_app.RetrofitClient
+import com.example.recommendations_app.model.ProductRecommendation
+import com.example.recommendations_app.model.Questionnaire
+import com.example.recommendations_app.model.RecommendationsResponse
+import com.example.recommendations_app.ui.viewmodel.ResultViewModel
+import com.example.recommendations_app.data.RetrofitClient
 import com.example.recommendations_app.Routes
 import com.example.recommendations_app.ui.components.AppDropdown
 import retrofit2.Call
+import retrofit2.Callback
 import retrofit2.Response
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -184,7 +181,7 @@ private fun postData(
     onSuccess: (List<ProductRecommendation>) -> Unit,
     onError: (String) -> Unit
 ) {
-    RetrofitClient.instance.getRecommendations(survey).enqueue(object : retrofit2.Callback<RecommendationsResponse> {
+    RetrofitClient.instance.getRecommendations(survey).enqueue(object : Callback<RecommendationsResponse> {
         override fun onResponse(call: Call<RecommendationsResponse>, response: Response<RecommendationsResponse>) {
             val errorBody = response.errorBody()?.string() // time to debug lol
             val rawJson = response.body()
@@ -200,7 +197,7 @@ private fun postData(
             }
         }
 
-        override fun onFailure(call: retrofit2.Call<RecommendationsResponse>, t: Throwable) {
+        override fun onFailure(call: Call<RecommendationsResponse>, t: Throwable) {
             onError("Network failure: ${t.localizedMessage}")
         }
     })

@@ -25,8 +25,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.recommendations_app.ProductRecommendation
-import com.example.recommendations_app.ResultViewModel
+import com.example.recommendations_app.model.ProductRecommendation
+import com.example.recommendations_app.ui.viewmodel.ResultViewModel
 import com.example.recommendations_app.Routes
 
 @OptIn(ExperimentalMaterial3Api::class)

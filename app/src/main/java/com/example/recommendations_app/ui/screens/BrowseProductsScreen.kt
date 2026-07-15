@@ -15,8 +15,13 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
-import com.example.recommendations_app.Product
-import com.example.recommendations_app.ProductViewModel
+import com.example.recommendations_app.model.Product
+import com.example.recommendations_app.ui.viewmodel.ProductViewModel
+import com.example.recommendations_app.model.ProductsResponse
+import com.example.recommendations_app.data.RetrofitClient
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -131,4 +136,31 @@ fun ProductCard(product: Product) {
             )
         }
     }
+}
+
+private fun getData(
+    survey: Product,
+    onSuccess: (List<Product>) -> Unit,
+    onError: (String) -> Unit
+) {
+    RetrofitClient.instance.getProducts(survey).enqueue(object : Callback<ProductsResponse> {
+        override fun onResponse(call: Call<ProductsResponse>, response: Response<ProductsResponse>) {
+            val errorBody = response.errorBody()?.string() // time to debug lol
+            val rawJson = response.body()
+
+            println("Response code: ${response.code()}")
+            println("Is body null? ${rawJson == null}")
+
+            if (response.isSuccessful && response.body()?.status == "success") {
+                response.body()?.products?.let { onSuccess(it) }
+            } else {
+                println("Full error: $errorBody")
+                onError("Error: ${response.code()}")
+            }
+        }
+
+        override fun onFailure(call: Call<ProductsResponse>, t: Throwable) {
+            onError("Network failure: ${t.localizedMessage}")
+        }
+    })
 }

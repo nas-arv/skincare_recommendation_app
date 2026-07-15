@@ -21,7 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.recommendations_app.Product
+import com.example.recommendations_app.model.Product
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
