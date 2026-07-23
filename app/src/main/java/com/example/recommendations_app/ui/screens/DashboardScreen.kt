@@ -28,12 +28,15 @@ fun DashboardScreen(onNavigate: (String) -> (Unit )) {
         drawerContent = {
             ModalDrawerSheet {
                 Text("Your Account", modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.headlineSmall)
-                NavigationDrawerItem(label = { Text("Profile Settings") }, selected = false, onClick = { /* Navigate to Profile */ })
-                NavigationDrawerItem(label = { Text("Recommendation History") }, selected = false, onClick = { /* Navigate to Settings */ })
-                NavigationDrawerItem(label = { Text("Favorites") }, selected = false, onClick = { /* Navigate to Settings */ })
-                NavigationDrawerItem(label = { Text("Export Data") }, selected = false, onClick = { /* Navigate to Export */ })
-                NavigationDrawerItem(label = { Text("App Settings") }, selected = false, onClick = { /* Navigate to Settings */ })
-                NavigationDrawerItem(label = { Text("Logout") }, selected = false, onClick = { /* Navigate to Settings */ })
+                NavigationDrawerItem(label = { Text("Login") }, selected = false, onClick = {  onNavigate(Routes.Login) })
+                NavigationDrawerItem(label = { Text("Register") }, selected = false, onClick = { onNavigate(Routes.Register) })
+
+//                NavigationDrawerItem(label = { Text("Profile Settings") }, selected = false, onClick = { /* Navigate to Profile */ })
+//                NavigationDrawerItem(label = { Text("Recommendation History") }, selected = false, onClick = { /* Navigate to Settings */ })
+//                NavigationDrawerItem(label = { Text("Favorites") }, selected = false, onClick = { /* Navigate to Settings */ })
+//                NavigationDrawerItem(label = { Text("Export Data") }, selected = false, onClick = { /* Navigate to Export */ })
+//                NavigationDrawerItem(label = { Text("App Settings") }, selected = false, onClick = { /* Navigate to Settings */ })
+//                NavigationDrawerItem(label = { Text("Logout") }, selected = false, onClick = { /* Navigate to Settings */ })
             }
         }
     ) {

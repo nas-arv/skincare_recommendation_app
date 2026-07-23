@@ -8,7 +8,12 @@ data class RecommendationsResponse(
 
 data class ProductsResponse(
     val status: String,
+    val page: Int,
     val products: List<Product>
 )
 
-//data class UsersResponse()
+data class UsersResponse(
+    val status: String,
+    val message: String,
+    val user: User?
+)

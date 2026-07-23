@@ -27,7 +27,8 @@ import retrofit2.Response
 @Composable
 fun BrowseProductsScreen(
     viewModel: ProductViewModel = viewModel(),
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    onProductClick: (Product) -> Unit
 ) {
     val pagingItems = viewModel.productPager.collectAsLazyPagingItems()
 
@@ -86,10 +87,11 @@ fun BrowseProductsScreen(
                         val product = pagingItems[index]
                         if (product != null) {
                             ProductCard(
-                                product = product
-//                                onClick = {
-//                                  todo: to go to product preview
-//                                }
+                                product = product,
+                                onClick = {
+                                    viewModel.selectProduct(product)
+                                    onProductClick(product)
+                                }
                             )
                         }
                     }
@@ -118,8 +120,12 @@ fun BrowseProductsScreen(
 }
 
 @Composable
-fun ProductCard(product: Product) {
+fun ProductCard(
+    product: Product,
+    onClick: () -> Unit
+) {
     Card(
+        onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
@@ -136,31 +142,4 @@ fun ProductCard(product: Product) {
             )
         }
     }
-}
-
-private fun getData(
-    survey: Product,
-    onSuccess: (List<Product>) -> Unit,
-    onError: (String) -> Unit
-) {
-    RetrofitClient.instance.getProducts(survey).enqueue(object : Callback<ProductsResponse> {
-        override fun onResponse(call: Call<ProductsResponse>, response: Response<ProductsResponse>) {
-            val errorBody = response.errorBody()?.string() // time to debug lol
-            val rawJson = response.body()
-
-            println("Response code: ${response.code()}")
-            println("Is body null? ${rawJson == null}")
-
-            if (response.isSuccessful && response.body()?.status == "success") {
-                response.body()?.products?.let { onSuccess(it) }
-            } else {
-                println("Full error: $errorBody")
-                onError("Error: ${response.code()}")
-            }
-        }
-
-        override fun onFailure(call: Call<ProductsResponse>, t: Throwable) {
-            onError("Network failure: ${t.localizedMessage}")
-        }
-    })
 }

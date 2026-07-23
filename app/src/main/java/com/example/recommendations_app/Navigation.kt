@@ -81,7 +81,10 @@ fun MainNavigation() {
 
             BrowseProductsScreen(
                 viewModel = viewModel,
-                onBackClick = { navController.popBackStack() }
+                onBackClick = { navController.popBackStack() },
+                onProductClick = { clickedProduct ->
+                    navController.navigate(Routes.ProductPreview)
+                }
             )
             //todo: implement route for product preview
         }
