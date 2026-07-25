@@ -1,5 +1,6 @@
 package com.example.recommendations_app.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -8,6 +9,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
@@ -17,6 +20,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -24,6 +28,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.recommendations_app.ui.viewmodel.UserViewModel
@@ -33,6 +39,7 @@ import com.example.recommendations_app.ui.viewmodel.UserViewModel
 fun LoginScreen(viewModel: UserViewModel = viewModel(), onNavigate: (String) -> (Unit), onBackClick: () -> Unit) {
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    var passwordVisible by remember { mutableStateOf(false) }
     var isLoading by remember { mutableStateOf((false)) }
 
     Scaffold(
@@ -59,18 +66,39 @@ fun LoginScreen(viewModel: UserViewModel = viewModel(), onNavigate: (String) -> 
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {
-                Text(
-                    text = "Enter username",
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.primary
+                TextField(
+                    value = username,
+                    onValueChange = { username = it },
+                    label = { Text(text = "Enter username")},
+                    textStyle = MaterialTheme.typography.headlineSmall.copy(
+                        color = MaterialTheme.colorScheme.primary
+                    ),
+                    modifier = Modifier.fillMaxWidth()
                 )
             }
 
-            item { //todo: fix this later for password logic
-                Text(
-                    text = "Enter password",
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.primary
+            item {
+                TextField(
+                    value = password,
+                    onValueChange = { password = it },
+                    label = { Text(text = "Enter password")},
+                    visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                    trailingIcon = {
+                        val image = if (passwordVisible)
+                            Icons.Filled.Visibility
+                        else
+                            Icons.Filled.VisibilityOff
+
+                        Icon(
+                            imageVector = image,
+                            contentDescription = "",
+                            modifier = Modifier.clickable { passwordVisible = !passwordVisible }
+                        )
+                    },
+                    textStyle = MaterialTheme.typography.headlineSmall.copy(
+                        color = MaterialTheme.colorScheme.primary
+                    ),
+                    modifier = Modifier.fillMaxWidth()
                 )
             }
 
@@ -80,9 +108,9 @@ fun LoginScreen(viewModel: UserViewModel = viewModel(), onNavigate: (String) -> 
                     onClick = {
                         isLoading = true
 
-                        //function for getting user data
+
                     },
-                    // button disabled while loading to prevent double clicking
+                    // button disabled while loading to prevent double-clicking
                     enabled = !isLoading && username.isNotEmpty() && password.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth(),
                     shape = MaterialTheme.shapes.medium

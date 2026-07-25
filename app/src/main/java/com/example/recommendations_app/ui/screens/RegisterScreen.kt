@@ -2,6 +2,7 @@ package com.example.recommendations_app.ui.screens
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -28,29 +29,25 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.recommendations_app.R
 import com.example.recommendations_app.ui.viewmodel.UserViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun RegisterScreen(viewModel: UserViewModel = viewModel(), onNavigate: (String) -> (Unit), onBackClick: () -> Unit) {
+fun RegisterScreen(
+    viewModel: UserViewModel = viewModel(),
+    onNavigate: (String) -> (Unit),
+    onBackClick: () -> Unit,
+) {
     var username by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
     var confirmPasswordVisible by remember { mutableStateOf(false) }
-
-    var usernameError by remember { mutableStateOf("") }
-    var emailError by remember { mutableStateOf("") }
-    var passwordError by remember { mutableStateOf("") }
-    var confirmPasswordError by remember { mutableStateOf("") }
 
     var isLoading by remember { mutableStateOf((false)) }
 
@@ -81,7 +78,7 @@ fun RegisterScreen(viewModel: UserViewModel = viewModel(), onNavigate: (String) 
                 TextField(
                     value = username,
                     onValueChange = { username = it },
-                    label = { Text(text = "Enter username")},
+                    label = { Text(text = "Enter username") },
                     textStyle = MaterialTheme.typography.headlineSmall.copy(
                         color = MaterialTheme.colorScheme.primary
                     ),
@@ -93,7 +90,7 @@ fun RegisterScreen(viewModel: UserViewModel = viewModel(), onNavigate: (String) 
                 TextField(
                     value = email,
                     onValueChange = { email = it },
-                    label = { Text(text = "Enter email")},
+                    label = { Text(text = "Enter email") },
                     textStyle = MaterialTheme.typography.headlineSmall.copy(
                         color = MaterialTheme.colorScheme.primary
                     ),
@@ -105,7 +102,7 @@ fun RegisterScreen(viewModel: UserViewModel = viewModel(), onNavigate: (String) 
                 TextField(
                     value = password,
                     onValueChange = { password = it },
-                    label = { Text(text = "Enter password")},
+                    label = { Text(text = "Enter password") },
                     visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     trailingIcon = {
                         val image = if (passwordVisible)
@@ -130,7 +127,7 @@ fun RegisterScreen(viewModel: UserViewModel = viewModel(), onNavigate: (String) 
                 TextField(
                     value = confirmPassword,
                     onValueChange = { confirmPassword = it },
-                    label = { Text(text = "Enter password")},
+                    label = { Text(text = "Enter password") },
                     visualTransformation = if (confirmPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     trailingIcon = {
                         val image = if (confirmPasswordVisible)
@@ -141,7 +138,9 @@ fun RegisterScreen(viewModel: UserViewModel = viewModel(), onNavigate: (String) 
                         Icon(
                             imageVector = image,
                             contentDescription = "",
-                            modifier = Modifier.clickable { confirmPasswordVisible = !confirmPasswordVisible }
+                            modifier = Modifier.clickable {
+                                confirmPasswordVisible = !confirmPasswordVisible
+                            }
                         )
                     },
                     textStyle = MaterialTheme.typography.headlineSmall.copy(
@@ -155,11 +154,15 @@ fun RegisterScreen(viewModel: UserViewModel = viewModel(), onNavigate: (String) 
             item {
                 Button(
                     onClick = {
-                        isLoading = true
-
-                        //function for posting user data to db
+                        viewModel.register(
+                            username,
+                            email,
+                            password,
+                            confirmPassword,
+                            onSuccess = {  }
+                        )
                     },
-                    // button disabled while loading to prevent double clicking
+                    // button disabled while loading to prevent double-clicking
                     enabled = !isLoading && username.isNotEmpty() && email.isNotEmpty()
                             && password.isNotEmpty() && confirmPassword.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth(),
@@ -170,10 +173,18 @@ fun RegisterScreen(viewModel: UserViewModel = viewModel(), onNavigate: (String) 
                             modifier = Modifier.size(24.dp),
                             color = MaterialTheme.colorScheme.onPrimary
                         )
-                    }
-                    else {
+                    } else {
                         Text("Register")
                     }
+                }
+
+                viewModel.errorMessage?.let { errorMessage ->
+                    Text(
+                        text = errorMessage,
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
                 }
             }
         }

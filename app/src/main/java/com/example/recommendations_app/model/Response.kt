@@ -12,8 +12,14 @@ data class ProductsResponse(
     val products: List<Product>
 )
 
-data class UsersResponse(
+data class UsersResponse( //or login response????
     val status: String,
     val message: String,
     val user: User?
 )
+
+data class RegisterResponse(
+    val status: String,
+    val message: String
+)
+
