@@ -6,3 +6,9 @@ data class User(
     val email: String,
     val password: String
 )
+
+data class UserData(
+    val id: String?,
+    val username: String,
+    val email: String
+)

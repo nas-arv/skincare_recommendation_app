@@ -46,7 +46,8 @@ fun MainNavigation() {
         composable(Routes.Dashboard) {
             // pass navigation function to dashboard
             DashboardScreen(
-                onNavigate = { route -> navController.navigate(route) }
+                onNavigate = { route -> navController.navigate(route) },
+                viewModel = usersViewModel
             )
         }
         composable(Routes.Questionnaire) {
@@ -112,7 +113,7 @@ fun MainNavigation() {
             LoginScreen(
                 viewModel = usersViewModel,
                 onNavigate = { route -> navController.navigate(route) },
-                onBackClick = { navController.popBackStack() }
+                onBackClick = { navController.popBackStack() },
             )
         }
         composable(Routes.Register) {

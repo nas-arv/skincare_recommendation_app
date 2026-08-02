@@ -33,6 +33,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.recommendations_app.Routes
 import com.example.recommendations_app.ui.viewmodel.UserViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -159,7 +160,7 @@ fun RegisterScreen(
                             email,
                             password,
                             confirmPassword,
-                            onSuccess = {  }
+                            onSuccess = {  onNavigate(Routes.Login)  }
                         )
                     },
                     // button disabled while loading to prevent double-clicking

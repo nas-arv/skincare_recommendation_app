@@ -20,6 +20,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -32,12 +33,17 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.recommendations_app.Routes
 import com.example.recommendations_app.ui.viewmodel.UserViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LoginScreen(viewModel: UserViewModel = viewModel(), onNavigate: (String) -> (Unit), onBackClick: () -> Unit) {
-    var username by remember { mutableStateOf("") }
+fun LoginScreen(
+    viewModel: UserViewModel = viewModel(),
+    onNavigate: (String) -> (Unit),
+    onBackClick: () -> Unit,
+) {
+    var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
     var isLoading by remember { mutableStateOf((false)) }
@@ -67,9 +73,9 @@ fun LoginScreen(viewModel: UserViewModel = viewModel(), onNavigate: (String) -> 
         ) {
             item {
                 TextField(
-                    value = username,
-                    onValueChange = { username = it },
-                    label = { Text(text = "Enter username")},
+                    value = email,
+                    onValueChange = { email = it },
+                    label = { Text(text = "Enter email")},
                     textStyle = MaterialTheme.typography.headlineSmall.copy(
                         color = MaterialTheme.colorScheme.primary
                     ),
@@ -102,20 +108,33 @@ fun LoginScreen(viewModel: UserViewModel = viewModel(), onNavigate: (String) -> 
                 )
             }
 
+            // for showing error
+            viewModel.errorMessage?.let { errorText ->
+                item {
+                    Text(
+                        text = errorText,
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            }
+
             // submit button
             item {
                 Button(
                     onClick = {
-                        isLoading = true
-
-
+                        viewModel.login(
+                            email,
+                            password,
+                            { onNavigate(Routes.Dashboard) }
+                        )
                     },
                     // button disabled while loading to prevent double-clicking
-                    enabled = !isLoading && username.isNotEmpty() && password.isNotEmpty(),
+                    enabled = !isLoading && email.isNotEmpty() && password.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth(),
                     shape = MaterialTheme.shapes.medium
                 ) {
-                    if (isLoading) {
+                    if (viewModel.isLoading) {
                         CircularProgressIndicator(
                             modifier = Modifier.size(24.dp),
                             color = MaterialTheme.colorScheme.onPrimary
@@ -124,6 +143,15 @@ fun LoginScreen(viewModel: UserViewModel = viewModel(), onNavigate: (String) -> 
                     else {
                         Text("Login")
                     }
+                }
+            }
+
+            item {
+                TextButton(
+                    onClick = { onNavigate(Routes.Register) },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("No account? Register here")
                 }
             }
         }

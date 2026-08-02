@@ -15,11 +15,15 @@ import androidx.compose.ui.unit.dp
 import com.example.recommendations_app.Routes
 import com.example.recommendations_app.ui.components.DashboardButton
 import com.example.recommendations_app.ui.components.SectionHeader
+import com.example.recommendations_app.ui.viewmodel.UserViewModel
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DashboardScreen(onNavigate: (String) -> (Unit )) {
+fun DashboardScreen(
+    viewModel: UserViewModel,
+    onNavigate: (String) -> (Unit)
+) {
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
 
@@ -27,16 +31,23 @@ fun DashboardScreen(onNavigate: (String) -> (Unit )) {
         drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet {
-                Text("Your Account", modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.headlineSmall)
-                NavigationDrawerItem(label = { Text("Login") }, selected = false, onClick = {  onNavigate(Routes.Login) })
-                NavigationDrawerItem(label = { Text("Register") }, selected = false, onClick = { onNavigate(Routes.Register) })
+                Text(
+                    text = if (viewModel.isLoggedIn) "Welcome, ${viewModel.currentUser?.email}" else "Welcome Guest",
+                    modifier = Modifier.padding(16.dp),
+                    style = MaterialTheme.typography.headlineSmall
+                )
 
-//                NavigationDrawerItem(label = { Text("Profile Settings") }, selected = false, onClick = { /* Navigate to Profile */ })
-//                NavigationDrawerItem(label = { Text("Recommendation History") }, selected = false, onClick = { /* Navigate to Settings */ })
-//                NavigationDrawerItem(label = { Text("Favorites") }, selected = false, onClick = { /* Navigate to Settings */ })
-//                NavigationDrawerItem(label = { Text("Export Data") }, selected = false, onClick = { /* Navigate to Export */ })
-//                NavigationDrawerItem(label = { Text("App Settings") }, selected = false, onClick = { /* Navigate to Settings */ })
-//                NavigationDrawerItem(label = { Text("Logout") }, selected = false, onClick = { /* Navigate to Settings */ })
+                if (viewModel.isLoggedIn) {
+                    NavigationDrawerItem(label = { Text("Profile Settings") }, selected = false, onClick = { /* Navigate to Profile */ })
+                    NavigationDrawerItem(label = { Text("Recommendation History") }, selected = false, onClick = { /* Navigate to Settings */ })
+                    NavigationDrawerItem(label = { Text("Favorites") }, selected = false, onClick = { /* Navigate to Settings */ })
+                    NavigationDrawerItem(label = { Text("Export Data") }, selected = false, onClick = { /* Navigate to Export */ })
+                    NavigationDrawerItem(label = { Text("App Settings") }, selected = false, onClick = { /* Navigate to Settings */ })
+                    NavigationDrawerItem(label = { Text("Logout") }, selected = false, onClick = { /* Navigate to Settings */ })
+                } else {
+                    NavigationDrawerItem(label = { Text("Login") }, selected = false, onClick = {  onNavigate(Routes.Login) })
+                    NavigationDrawerItem(label = { Text("Register") }, selected = false, onClick = { onNavigate(Routes.Register) })
+                }
             }
         }
     ) {
@@ -65,8 +76,10 @@ fun DashboardScreen(onNavigate: (String) -> (Unit )) {
                     DashboardButton("New Questionnaire", Icons.AutoMirrored.Filled.Assignment) {
                         onNavigate(Routes.Questionnaire)
                     }
-                    DashboardButton("New Product Entry", Icons.Default.AddCircle) {
-                        onNavigate(Routes.ProductEntry)
+                    if (viewModel.isLoggedIn) {
+                        DashboardButton("New Product Entry", Icons.Default.AddCircle) {
+                            onNavigate(Routes.ProductEntry)
+                        }
                     }
                     DashboardButton("Browse Products", Icons.Default.Search) {
                         onNavigate(Routes.BrowseProducts)

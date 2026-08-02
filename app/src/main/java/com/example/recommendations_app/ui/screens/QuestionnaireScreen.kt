@@ -155,7 +155,7 @@ fun QuestionnaireScreen(viewModel: ResultViewModel = viewModel(), onNavigate: (S
                                 println(errorMessage)}
                         )
                     },
-                    // button disabled while loading to prevent double clicking
+                    // button disabled while loading to prevent double-clicking
                     enabled = !isLoading && skinTone.isNotEmpty() && skinType.isNotEmpty()
                             && productType.isNotEmpty() && skinConcerns.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth(),
