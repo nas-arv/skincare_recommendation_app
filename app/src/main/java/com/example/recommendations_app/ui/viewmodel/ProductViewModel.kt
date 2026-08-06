@@ -13,6 +13,7 @@ import com.example.recommendations_app.model.Product
 import com.example.recommendations_app.ui.components.ProductPagingSource
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 
 //todo: will be modified due to switching communication with db
@@ -23,9 +24,15 @@ class ProductViewModel() : ViewModel() {
     private val _searchFlow = MutableStateFlow("")
 
     val productPager = _searchFlow
-        .debounce(500)
+        .debounce(300)
+        .distinctUntilChanged()
         .flatMapLatest { query ->
-            Pager(PagingConfig(pageSize = 20)) {
+            Pager(PagingConfig(
+                pageSize = 20,
+                initialLoadSize = 20,
+                enablePlaceholders = false
+                )
+            ) {
                 ProductPagingSource(RetrofitClient.instance, query)
             }.flow
         }

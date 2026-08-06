@@ -1,4 +1,4 @@
-package com.example.recommendations_app.ui.screens
+package com.example.recommendations_app.ui.screens.sidebar
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -20,14 +20,13 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -38,20 +37,24 @@ import com.example.recommendations_app.ui.viewmodel.UserViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LoginScreen(
+fun RegisterScreen(
     viewModel: UserViewModel = viewModel(),
     onNavigate: (String) -> (Unit),
     onBackClick: () -> Unit,
 ) {
+    var username by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    var confirmPassword by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
+    var confirmPasswordVisible by remember { mutableStateOf(false) }
+
     var isLoading by remember { mutableStateOf((false)) }
 
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text("Login") },
+                title = { Text("Register") },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.primary,
@@ -73,9 +76,21 @@ fun LoginScreen(
         ) {
             item {
                 TextField(
+                    value = username,
+                    onValueChange = { username = it },
+                    label = { Text(text = "Enter username") },
+                    textStyle = MaterialTheme.typography.headlineSmall.copy(
+                        color = MaterialTheme.colorScheme.primary
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+
+            item {
+                TextField(
                     value = email,
                     onValueChange = { email = it },
-                    label = { Text(text = "Enter email")},
+                    label = { Text(text = "Enter email") },
                     textStyle = MaterialTheme.typography.headlineSmall.copy(
                         color = MaterialTheme.colorScheme.primary
                     ),
@@ -87,7 +102,7 @@ fun LoginScreen(
                 TextField(
                     value = password,
                     onValueChange = { password = it },
-                    label = { Text(text = "Enter password")},
+                    label = { Text(text = "Enter password") },
                     visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     trailingIcon = {
                         val image = if (passwordVisible)
@@ -108,53 +123,70 @@ fun LoginScreen(
                 )
             }
 
-            // for showing error
-            viewModel.errorMessage?.let { errorText ->
-                item {
-                    Text(
-                        text = errorText,
-                        color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                }
+            item {
+                TextField(
+                    value = confirmPassword,
+                    onValueChange = { confirmPassword = it },
+                    label = { Text(text = "Enter password") },
+                    visualTransformation = if (confirmPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                    trailingIcon = {
+                        val image = if (confirmPasswordVisible)
+                            Icons.Filled.Visibility
+                        else
+                            Icons.Filled.VisibilityOff
+
+                        Icon(
+                            imageVector = image,
+                            contentDescription = "",
+                            modifier = Modifier.clickable {
+                                confirmPasswordVisible = !confirmPasswordVisible
+                            }
+                        )
+                    },
+                    textStyle = MaterialTheme.typography.headlineSmall.copy(
+                        color = MaterialTheme.colorScheme.primary
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
 
             // submit button
             item {
                 Button(
                     onClick = {
-                        viewModel.login(
+                        viewModel.register(
+                            username,
                             email,
                             password,
-                            { onNavigate(Routes.Dashboard) }
+                            confirmPassword,
+                            onSuccess = {  onNavigate(Routes.Login)  }
                         )
                     },
                     // button disabled while loading to prevent double-clicking
-                    enabled = !isLoading && email.isNotEmpty() && password.isNotEmpty(),
+                    enabled = !isLoading && username.isNotEmpty() && email.isNotEmpty()
+                            && password.isNotEmpty() && confirmPassword.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth(),
                     shape = MaterialTheme.shapes.medium
                 ) {
-                    if (viewModel.isLoading) {
+                    if (isLoading) {
                         CircularProgressIndicator(
                             modifier = Modifier.size(24.dp),
                             color = MaterialTheme.colorScheme.onPrimary
                         )
-                    }
-                    else {
-                        Text("Login")
+                    } else {
+                        Text("Register")
                     }
                 }
-            }
 
-            item {
-                TextButton(
-                    onClick = { onNavigate(Routes.Register) },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("No account? Register here")
+                viewModel.errorMessage?.let { errorMessage ->
+                    Text(
+                        text = errorMessage,
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
                 }
             }
         }
     }
 }
-

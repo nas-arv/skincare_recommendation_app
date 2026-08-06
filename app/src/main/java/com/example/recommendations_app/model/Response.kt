@@ -26,6 +26,6 @@ data class RegisterResponse(
 data class UserPreferencesResponse(
     val status: String,
     val userId: String?,
-    val userData: Map<String, Any>?
+    val userData: String?
 )
 

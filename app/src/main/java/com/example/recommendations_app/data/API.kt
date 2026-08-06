@@ -8,29 +8,34 @@ import com.example.recommendations_app.model.Questionnaire
 import com.example.recommendations_app.model.RecommendationsResponse
 import com.example.recommendations_app.model.RegisterRequest
 import com.example.recommendations_app.model.RegisterResponse
-import com.example.recommendations_app.model.User
 import com.example.recommendations_app.model.UserPreferencesResponse
 import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.Header
 import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface API {
     @POST("/recommend")
-    fun getRecommendations(@Body survey: Questionnaire): Call<RecommendationsResponse>
+    fun getRecommendations(
+        @Header("Authorization") authToken: String?,
+        @Body survey: Questionnaire
+    ): Call<RecommendationsResponse>
 
     // todo: fix
     @GET("/recommend")
     fun getUserPreferences(
-        @Query("user_id") userId: String
+        @Header("Authorization") authToken: String?, // not sure if i will need this in the get recommend
+        @Query("user_id") userId: String?
     ): Call<UserPreferencesResponse>
 
     @GET("/products")
     fun getProducts(
         @Query("page") page: Int,
-        @Query("per_page") perPage: Int
+        @Query("per_page") perPage: Int,
+        @Query("search") search: String? = null
     ): Call<ProductsResponse>
 
     @GET("/products/{id}") //for viewing single product after clicking in future

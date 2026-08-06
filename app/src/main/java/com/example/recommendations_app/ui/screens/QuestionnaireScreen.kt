@@ -1,5 +1,6 @@
 package com.example.recommendations_app.ui.screens
 
+import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,6 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -18,27 +20,49 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.recommendations_app.model.ProductRecommendation
 import com.example.recommendations_app.model.Questionnaire
-import com.example.recommendations_app.model.RecommendationsResponse
 import com.example.recommendations_app.ui.viewmodel.ResultViewModel
-import com.example.recommendations_app.data.RetrofitClient
 import com.example.recommendations_app.Routes
 import com.example.recommendations_app.ui.components.AppDropdown
-import retrofit2.Call
-import retrofit2.Callback
-import retrofit2.Response
+import com.example.recommendations_app.ui.viewmodel.UserViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun QuestionnaireScreen(viewModel: ResultViewModel = viewModel(), onNavigate: (String) -> (Unit), onBackClick: () -> Unit) {
+fun QuestionnaireScreen(
+    resViewModel: ResultViewModel = viewModel(),
+    userViewModel: UserViewModel = viewModel(),
+    onNavigate: (String) -> (Unit),
+    onBackClick: () -> Unit
+) {
     var skinTone by remember { mutableStateOf("") }
     var skinType by remember { mutableStateOf("") }
     var productType by remember { mutableStateOf("") }
     var skinConcerns by remember { mutableStateOf("") }
     var priceRange by remember { mutableFloatStateOf(50f) }
     var isLoading by remember { mutableStateOf((false)) }
+
+    val currentUserId = userViewModel.currentUser?.id
+    val fetchedPreferences by userViewModel.userPreferences.collectAsStateWithLifecycle()
+
+    Log.i(null, "$currentUserId")
+
+    LaunchedEffect(currentUserId) {
+        if (userViewModel.isLoggedIn && !currentUserId.isNullOrEmpty()) {
+            userViewModel.fetchUserPreferences(currentUserId)
+        }
+    }
+
+    LaunchedEffect(fetchedPreferences) {
+        fetchedPreferences?.let { preferences ->
+            skinTone = preferences.skinTone
+            skinType = preferences.skinType
+            productType = preferences.productType
+            skinConcerns = preferences.skinConcerns
+            priceRange = preferences.priceRange
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -75,8 +99,10 @@ fun QuestionnaireScreen(viewModel: ResultViewModel = viewModel(), onNavigate: (S
             item {
                 AppDropdown(
                     label = "Skin Tone",
-                    options = listOf("fair", "light", "fairLight", "medium",
-                        "mediumTan", "lightMedium", "tan", "deep", "rich", "other"),
+                    options = listOf(
+                        "fair", "light", "fairLight", "medium",
+                        "mediumTan", "lightMedium", "tan", "deep", "rich", "other"
+                    ),
                     selectedOption = skinTone,
                     onOptionSelected = { skinTone = it }
                 )
@@ -96,13 +122,18 @@ fun QuestionnaireScreen(viewModel: ResultViewModel = viewModel(), onNavigate: (S
             item {
                 AppDropdown(
                     label = "Products you're looking for",
-//                    options = listOf("Moisturizers", "Face Wash & Cleansers", "Face Serums",
-//                        "Face Oils", "Mists & Essences", "Toners", "Eye Creams & Treatments",
-//                        "Face Masks", "Makeup Removers", "Face Sunscreen", "Body Sunscreen",
-//                        "Exfoliators", "Blemish & Acne Treatments", "Facial Peels", "BB & CC Creams",
-//                        "Night Creams", "Decollete & Neck Creams", "Other"),
-                    options = listOf("Body Care", "Cleansers", "Eye Care", "Lip Balms & Treatments, " +
-                            "Masks", "Moisturizers", "Self Tanners", "Sunscreen", "Treatments", "Skincare"),
+                    options = listOf(
+                        "Body Care",
+                        "Cleansers",
+                        "Eye Care",
+                        "Lip Balms & Treatments",
+                        "Masks",
+                        "Moisturizers",
+                        "Self Tanners",
+                        "Sunscreen",
+                        "Treatments",
+                        "Skincare"
+                    ),
                     selectedOption = productType,
                     onOptionSelected = { productType = it }
                 )
@@ -112,11 +143,27 @@ fun QuestionnaireScreen(viewModel: ResultViewModel = viewModel(), onNavigate: (S
             item {
                 AppDropdown(
                     label = "Skin Concerns and Preferred Ingredients",
-                    options = listOf("Hyaluronic Acid", "Retinol", "Vitamin C", "Niacinamide", "Collagen",
-                        "AHA/Glycolic Acid", "Salicylic Acid", "Lactic Acid", "Squalane", "Urea", "Peptides",
-                        "Without Sulfates SLS & SLES", "Fragrance Free",
-                        "Oil Free", "Without Silicones", "Without Parabens", "Without Phthalates",
-                        "Without Mineral Oil", "Without Oxybenzone"),
+                    options = listOf(
+                        "Hyaluronic Acid",
+                        "Retinol",
+                        "Vitamin C",
+                        "Niacinamide",
+                        "Collagen",
+                        "AHA/Glycolic Acid",
+                        "Salicylic Acid",
+                        "Lactic Acid",
+                        "Squalane",
+                        "Urea",
+                        "Peptides",
+                        "Without Sulfates SLS & SLES",
+                        "Fragrance Free",
+                        "Oil Free",
+                        "Without Silicones",
+                        "Without Parabens",
+                        "Without Phthalates",
+                        "Without Mineral Oil",
+                        "Without Oxybenzone"
+                    ),
                     selectedOption = skinConcerns,
                     onOptionSelected = { skinConcerns = it }
                 )
@@ -125,7 +172,10 @@ fun QuestionnaireScreen(viewModel: ResultViewModel = viewModel(), onNavigate: (S
             // price range
             item {
                 Column {
-                    Text("Max Price Range: $${priceRange.toInt()}", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "Max Price Range: $${priceRange.toInt()}",
+                        style = MaterialTheme.typography.titleMedium
+                    )
                     Slider(
                         value = priceRange,
                         onValueChange = { priceRange = it },
@@ -141,18 +191,22 @@ fun QuestionnaireScreen(viewModel: ResultViewModel = viewModel(), onNavigate: (S
                 Button(
                     onClick = {
                         isLoading = true
-                        val survey = Questionnaire(skinTone, skinType,
-                            productType, skinConcerns, priceRange)
+                        val survey = Questionnaire(
+                            skinTone, skinType,
+                            productType, skinConcerns, priceRange
+                        )
 
-                        postData(
+                        userViewModel.postData(
                             survey = survey,
                             onSuccess = { products ->
-                                viewModel.recommendationResults = products
+                                resViewModel.recommendationResults = products
                                 isLoading = false
-                                onNavigate(Routes.RecommendationResults) },
+                                onNavigate(Routes.RecommendationResults)
+                            },
                             onError = { errorMessage ->
                                 isLoading = false
-                                println(errorMessage)}
+                                Log.e(null, errorMessage)
+                            }
                         )
                     },
                     // button disabled while loading to prevent double-clicking
@@ -166,8 +220,7 @@ fun QuestionnaireScreen(viewModel: ResultViewModel = viewModel(), onNavigate: (S
                             modifier = Modifier.size(24.dp),
                             color = MaterialTheme.colorScheme.onPrimary
                         )
-                    }
-                    else {
+                    } else {
                         Text("Find My Top 5 Products")
                     }
                 }
@@ -176,30 +229,5 @@ fun QuestionnaireScreen(viewModel: ResultViewModel = viewModel(), onNavigate: (S
     }
 }
 
-private fun postData(
-    survey: Questionnaire,
-    onSuccess: (List<ProductRecommendation>) -> Unit,
-    onError: (String) -> Unit
-) {
-    RetrofitClient.instance.getRecommendations(survey).enqueue(object : Callback<RecommendationsResponse> {
-        override fun onResponse(call: Call<RecommendationsResponse>, response: Response<RecommendationsResponse>) {
-            val errorBody = response.errorBody()?.string() // time to debug lol
-            val rawJson = response.body()
 
-            println("Response code: ${response.code()}")
-            println("Is body null? ${rawJson == null}")
-
-            if (response.isSuccessful && response.body()?.status == "success") {
-                response.body()?.recommendations?.let { onSuccess(it) }
-            } else {
-                println("Full error: $errorBody")
-                onError("Error: ${response.code()}")
-            }
-        }
-
-        override fun onFailure(call: Call<RecommendationsResponse>, t: Throwable) {
-            onError("Network failure: ${t.localizedMessage}")
-        }
-    })
-}
 

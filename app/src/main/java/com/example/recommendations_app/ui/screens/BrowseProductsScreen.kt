@@ -64,7 +64,7 @@ fun BrowseProductsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
-                    placeholder = { Text("Search by product name") },
+                    placeholder = { Text("Search by product name/brand") },
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                     singleLine = true,
                     shape = MaterialTheme.shapes.medium,
@@ -95,6 +95,13 @@ fun BrowseProductsScreen(
                             )
                         }
                     }
+                }
+
+                // loading indicator
+                if (pagingItems.loadState.refresh is LoadState.Loading) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.align(Alignment.Center)
+                    )
                 }
 
                 //if there is an error

@@ -8,13 +8,12 @@ import androidx.navigation.compose.rememberNavController
 import com.example.recommendations_app.ui.viewmodel.ProductViewModel
 import com.example.recommendations_app.ui.screens.BrowseProductsScreen
 import com.example.recommendations_app.ui.screens.DashboardScreen
-import com.example.recommendations_app.ui.screens.LoginScreen
+import com.example.recommendations_app.ui.screens.sidebar.LoginScreen
 import com.example.recommendations_app.ui.screens.PopularIngredientsScreen
 import com.example.recommendations_app.ui.screens.ProductEntryScreen
-import com.example.recommendations_app.ui.screens.ProductPreviewScreen
 import com.example.recommendations_app.ui.screens.QuestionnaireScreen
 import com.example.recommendations_app.ui.screens.RecommendationResultsScreen
-import com.example.recommendations_app.ui.screens.RegisterScreen
+import com.example.recommendations_app.ui.screens.sidebar.RegisterScreen
 import com.example.recommendations_app.ui.screens.RoutineBasicsScreen
 import com.example.recommendations_app.ui.screens.SafetyContraindicationsScreen
 import com.example.recommendations_app.ui.screens.SkinConcernsScreen
@@ -52,7 +51,8 @@ fun MainNavigation() {
         }
         composable(Routes.Questionnaire) {
             QuestionnaireScreen(
-                viewModel = recsViewModel,
+                resViewModel = recsViewModel,
+                userViewModel = usersViewModel,
                 onNavigate = { route -> navController.navigate(route) },
                 onBackClick = { navController.popBackStack() }
             )

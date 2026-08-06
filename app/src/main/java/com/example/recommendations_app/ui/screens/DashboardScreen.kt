@@ -43,7 +43,11 @@ fun DashboardScreen(
                     NavigationDrawerItem(label = { Text("Favorites") }, selected = false, onClick = { /* Navigate to Settings */ })
                     NavigationDrawerItem(label = { Text("Export Data") }, selected = false, onClick = { /* Navigate to Export */ })
                     NavigationDrawerItem(label = { Text("App Settings") }, selected = false, onClick = { /* Navigate to Settings */ })
-                    NavigationDrawerItem(label = { Text("Logout") }, selected = false, onClick = { /* Navigate to Settings */ })
+                    NavigationDrawerItem(label = { Text("Logout") }, selected = false,
+                        onClick = {
+                        viewModel.logout()
+                        onNavigate(Routes.Dashboard)
+                        })
                 } else {
                     NavigationDrawerItem(label = { Text("Login") }, selected = false, onClick = {  onNavigate(Routes.Login) })
                     NavigationDrawerItem(label = { Text("Register") }, selected = false, onClick = { onNavigate(Routes.Register) })

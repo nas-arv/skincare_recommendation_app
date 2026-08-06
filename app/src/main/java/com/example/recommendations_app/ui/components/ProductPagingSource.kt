@@ -20,30 +20,40 @@ class ProductPagingSource(
     }
 
     override suspend fun load(params: LoadParams<Int>): LoadResult<Int, Product> {
-        val page = params.key ?: 0
+        val page = params.key ?: 1
         val pageSize = params.loadSize
 
         return try {
             val response = withContext(Dispatchers.IO) {
-                api.getProducts(page = page, perPage = pageSize).execute()
+                api.getProducts(
+                    page = page,
+                    perPage = pageSize,
+                    search = query.ifEmpty { null }
+                    ).execute()
             }
 
             if (response.isSuccessful && response.body()?.status == "success") {
                 val allProducts = response.body()?.products ?: emptyList()
 
-                val filteredProducts = if (query.isNotEmpty()) {
-                    allProducts.filter { product ->
-                        product.product_name.contains(query, ignoreCase = true) ||
-                        product.brand_name.contains(query, ignoreCase = true)
-                    }
+                val nextKey = if (allProducts.isEmpty() || allProducts.size < pageSize) {
+                    null
                 } else {
-                    allProducts
+                    page + 1
                 }
 
+//                val filteredProducts = if (query.isNotEmpty()) {
+//                    allProducts.filter { product ->
+//                        product.product_name.contains(query, ignoreCase = true) ||
+//                        product.brand_name.contains(query, ignoreCase = true)
+//                    }
+//                } else {
+//                    allProducts
+//                }
+
                 LoadResult.Page(
-                    data = filteredProducts,
+                    data = allProducts,
                     prevKey = if (page == 1) null else page - 1,
-                    nextKey = if (allProducts.isEmpty()) null else page + 1
+                    nextKey = nextKey
                 )
             } else {
                 LoadResult.Error(Exception("Failed to fetch products: ${response.message()}"))
