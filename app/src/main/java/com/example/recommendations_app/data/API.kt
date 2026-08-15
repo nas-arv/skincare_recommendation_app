@@ -10,7 +10,9 @@ import com.example.recommendations_app.model.RegisterRequest
 import com.example.recommendations_app.model.RegisterResponse
 import com.example.recommendations_app.model.UserPreferencesResponse
 import retrofit2.Call
+import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.POST
@@ -27,12 +29,13 @@ interface API {
     // todo: fix
     @GET("/recommend")
     fun getUserPreferences(
-        @Header("Authorization") authToken: String?, // not sure if i will need this in the get recommend
+        @Header("Authorization") authToken: String?,
         @Query("user_id") userId: String?
     ): Call<UserPreferencesResponse>
 
     @GET("/products")
     fun getProducts(
+        @Header("Authorization") token: String? = null,
         @Query("page") page: Int,
         @Query("per_page") perPage: Int,
         @Query("search") search: String? = null
@@ -42,6 +45,18 @@ interface API {
     fun getProductDetails(
         @Path("id") productId: String
     ): Call<Product>
+
+    @POST("/products/{id}/favorite")
+    suspend fun addFavorite(
+        @Header("Authorization") token: String?,
+        @Path("id") productId: String?
+    ): Response<Unit>
+
+    @DELETE("/products/{id}/favorite")
+    suspend fun removeFavorite(
+        @Header("Authorization") token: String?,
+        @Path("id") productId: String?
+    ): Response<Unit>
 
     @POST("/register")
     fun registerUser(@Body request: RegisterRequest): Call<RegisterResponse>

@@ -4,12 +4,13 @@ import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import com.example.recommendations_app.data.API
 import com.example.recommendations_app.model.Product
+import com.example.recommendations_app.model.UserSession
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 class ProductPagingSource(
     private val api: API,
-    private val query: String
+    private val query: String,
 ) : PagingSource<Int, Product>() {
 
     override fun getRefreshKey(state: PagingState<Int, Product>): Int? {
@@ -24,8 +25,12 @@ class ProductPagingSource(
         val pageSize = params.loadSize
 
         return try {
+            val jwtToken = UserSession.jwtToken
+            val authHeader = if (!jwtToken.isNullOrEmpty()) "Bearer $jwtToken" else null
+
             val response = withContext(Dispatchers.IO) {
                 api.getProducts(
+                    token = authHeader,
                     page = page,
                     perPage = pageSize,
                     search = query.ifEmpty { null }
@@ -40,15 +45,6 @@ class ProductPagingSource(
                 } else {
                     page + 1
                 }
-
-//                val filteredProducts = if (query.isNotEmpty()) {
-//                    allProducts.filter { product ->
-//                        product.product_name.contains(query, ignoreCase = true) ||
-//                        product.brand_name.contains(query, ignoreCase = true)
-//                    }
-//                } else {
-//                    allProducts
-//                }
 
                 LoadResult.Page(
                     data = allProducts,

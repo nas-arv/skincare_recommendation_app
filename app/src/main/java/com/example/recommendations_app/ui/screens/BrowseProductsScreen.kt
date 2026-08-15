@@ -5,11 +5,18 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -17,11 +24,6 @@ import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.example.recommendations_app.model.Product
 import com.example.recommendations_app.ui.viewmodel.ProductViewModel
-import com.example.recommendations_app.model.ProductsResponse
-import com.example.recommendations_app.data.RetrofitClient
-import retrofit2.Call
-import retrofit2.Callback
-import retrofit2.Response
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -91,6 +93,9 @@ fun BrowseProductsScreen(
                                 onClick = {
                                     viewModel.selectProduct(product)
                                     onProductClick(product)
+                                },
+                                onFavoriteClick = { selectedProduct ->
+                                    viewModel.toggleFavorite(selectedProduct)
                                 }
                             )
                         }
@@ -129,7 +134,8 @@ fun BrowseProductsScreen(
 @Composable
 fun ProductCard(
     product: Product,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    onFavoriteClick: (Product) -> Unit
 ) {
     Card(
         onClick = onClick,
@@ -146,6 +152,17 @@ fun ProductCard(
                 text = product.brand_name,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.secondary
+            )
+        }
+        // add heart for checking favorite products by user
+        IconToggleButton(
+            checked = product.is_favorite,
+            onCheckedChange = { onFavoriteClick(product) }
+        ) {
+            Icon(
+                imageVector = if (product.is_favorite) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
+                contentDescription = if (product.is_favorite) "Remove from favorites" else "Add to favorites",
+                tint = if (product.is_favorite) Color(0xFFBA88FF) else MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }

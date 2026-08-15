@@ -15,6 +15,7 @@ import com.example.recommendations_app.model.RecommendationsResponse
 import com.example.recommendations_app.model.RegisterRequest
 import com.example.recommendations_app.model.UserData
 import com.example.recommendations_app.model.UserPreferences
+import com.example.recommendations_app.model.UserSession
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -127,6 +128,7 @@ class UserViewModel() : ViewModel() {
                     launch(Dispatchers.Main) {
                         isLoading = false
                         currentUser = user
+                        UserSession.currentUser = user
                         onSuccess()
                     }
                 } else {
