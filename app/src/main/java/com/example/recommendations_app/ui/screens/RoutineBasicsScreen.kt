@@ -22,9 +22,32 @@ fun RoutineBasicsScreen(onBackClick: () -> Unit) {
     var selectedTabIndex by remember { mutableIntStateOf(0) }
 
     val skinCareRoutineTips = listOf(
-        SkinCareRoutineTip("AM", ""),
-        SkinCareRoutineTip("PM", ""),
-        SkinCareRoutineTip("Order of Applying Products", "")
+        SkinCareRoutineTip(
+            "AM",
+            "The morning routine should mainly include hydration and sun protection. A simple approach would be " +
+                    "to use a lightweight moisturizer for example and a good sunscreen. Serums that do not make skin photosensitive " +
+                    "can also be used sometimes, and it good to reapply sunscreen if out for a long time."
+        ),
+        SkinCareRoutineTip(
+            "PM",
+            "The night routine starts with cleaning or double cleaning if there is makeup and/or sunscreen." +
+                    " After cleansing treatments and serums can be applied. " +
+                    "The final steps is moisturizing."
+        ),
+        SkinCareRoutineTip(
+            "Order of Applying Products",
+            "AM: \n" +
+                    "Cleanser\n" +
+                    "Serum\n" +
+                    "Moisturizer\n" +
+                    "Sunscreen\n\n" +
+                    "PM: \n" +
+                    "Oil-based cleanser or micellar water (if makeup/sunscreen is used)\n" +
+                    "Cleanser\n" +
+                    "Actives/Treatments (retinoids, AHA/BHA)\n" +
+                    "Eye cream (optional)\n" +
+                    "Moisturizer"
+        )
     )
 
     Scaffold(

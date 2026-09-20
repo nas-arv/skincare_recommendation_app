@@ -30,7 +30,7 @@ import com.example.recommendations_app.ui.viewmodel.ProductViewModel
 fun BrowseProductsScreen(
     viewModel: ProductViewModel = viewModel(),
     onBackClick: () -> Unit,
-    onProductClick: (Product) -> Unit
+    onProductClick: (Product) -> Unit //onProductClick: (Int, String) -> Unit
 ) {
     val pagingItems = viewModel.productPager.collectAsLazyPagingItems()
 
@@ -91,7 +91,6 @@ fun BrowseProductsScreen(
                             ProductCard(
                                 product = product,
                                 onClick = {
-                                    viewModel.selectProduct(product)
                                     onProductClick(product)
                                 },
                                 onFavoriteClick = { selectedProduct ->

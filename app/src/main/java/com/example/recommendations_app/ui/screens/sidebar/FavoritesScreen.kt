@@ -5,11 +5,13 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -25,7 +27,7 @@ fun FavoritesScreen(
     onBackClick: () -> Unit,
     onProductClick: (Product) -> Unit
 ) {
-    val pagingItems = viewModel.productPager.collectAsLazyPagingItems()
+    val pagingItems = viewModel.favoritesPager.collectAsLazyPagingItems()
 
     Scaffold(
         topBar = {
@@ -81,11 +83,13 @@ fun FavoritesScreen(
                     items(count = pagingItems.itemCount) { index ->
                         val product = pagingItems[index]
                         if (product != null) {
-                            ProductCard(
+                            FavoriteCard(
                                 product = product,
                                 onClick = {
-                                    viewModel.selectProduct(product)
                                     onProductClick(product)
+                                },
+                                onRemoveFavoriteClick = { selectedProduct ->
+                                    viewModel.toggleFavorite(selectedProduct)
                                 }
                             )
                         }
@@ -115,9 +119,10 @@ fun FavoritesScreen(
 }
 
 @Composable
-fun ProductCard(
+fun FavoriteCard(
     product: Product,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    onRemoveFavoriteClick: (Product) -> Unit
 ) {
     Card(
         onClick = onClick,
@@ -134,6 +139,15 @@ fun ProductCard(
                 text = product.brand_name,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.secondary
+            )
+        }
+        IconButton(
+            onClick = { onRemoveFavoriteClick(product)}
+        ) {
+            Icon(
+                imageVector = Icons.Default.Delete,
+                contentDescription = "Remove from favorites",
+                tint = Color(0xFFBA88FF)
             )
         }
     }

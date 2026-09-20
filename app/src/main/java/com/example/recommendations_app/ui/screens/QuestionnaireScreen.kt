@@ -25,6 +25,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.recommendations_app.model.Questionnaire
 import com.example.recommendations_app.ui.viewmodel.ResultViewModel
 import com.example.recommendations_app.Routes
+import com.example.recommendations_app.model.ProductRecommendation
 import com.example.recommendations_app.ui.components.AppDropdown
 import com.example.recommendations_app.ui.viewmodel.UserViewModel
 
@@ -45,6 +46,8 @@ fun QuestionnaireScreen(
 
     val currentUserId = userViewModel.currentUser?.id
     val fetchedPreferences by userViewModel.userPreferences.collectAsStateWithLifecycle()
+
+    var products = emptyList<ProductRecommendation>() //del if it doesnt work
 
     Log.i(null, "$currentUserId")
 
@@ -198,7 +201,7 @@ fun QuestionnaireScreen(
 
                         userViewModel.postData(
                             survey = survey,
-                            onSuccess = { products ->
+                            onSuccess = { //products ->
                                 resViewModel.recommendationResults = products
                                 isLoading = false
                                 onNavigate(Routes.RecommendationResults)
@@ -208,6 +211,8 @@ fun QuestionnaireScreen(
                                 Log.e(null, errorMessage)
                             }
                         )
+
+                        userViewModel.userRecommendations = products
                     },
                     // button disabled while loading to prevent double-clicking
                     enabled = !isLoading && skinTone.isNotEmpty() && skinType.isNotEmpty()

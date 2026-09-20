@@ -13,6 +13,7 @@ import com.example.recommendations_app.data.RetrofitClient
 import com.example.recommendations_app.model.Product
 import com.example.recommendations_app.model.UserData
 import com.example.recommendations_app.model.UserSession
+import com.example.recommendations_app.ui.components.FavoritePagingSource
 import com.example.recommendations_app.ui.components.ProductPagingSource
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.debounce
@@ -26,7 +27,9 @@ class ProductViewModel() : ViewModel() {
         private set
 
     private val _searchFlow = MutableStateFlow("")
+    private val _favoritesSearchFlow = MutableStateFlow("")
 
+    // pagers, one for browse products, one for favorites
     val productPager = _searchFlow
         .debounce(300)
         .distinctUntilChanged()
@@ -42,12 +45,29 @@ class ProductViewModel() : ViewModel() {
         }
         .cachedIn(viewModelScope)
 
+    val favoritesPager = _favoritesSearchFlow
+        .debounce(300)
+        .distinctUntilChanged()
+        .flatMapLatest { query ->
+            Pager(PagingConfig(
+                pageSize = 20,
+                initialLoadSize = 20,
+                enablePlaceholders = false
+            )
+            ) {
+                FavoritePagingSource(
+                    RetrofitClient.instance,
+                    query = query
+                )
+            }.flow
+        }
+        .cachedIn(viewModelScope)
+
     fun onSearchQueryChange(newQuery: String) {
         searchQuery = newQuery
         _searchFlow.value = newQuery
     }
 
-    //todo: for previewing selected product from browse products
     var selectedProduct by mutableStateOf<Product?>(null)
         private set
 

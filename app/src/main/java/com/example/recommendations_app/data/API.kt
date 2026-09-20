@@ -3,6 +3,7 @@ package com.example.recommendations_app.data
 import com.example.recommendations_app.model.LoginRequest
 import com.example.recommendations_app.model.LoginResponse
 import com.example.recommendations_app.model.Product
+import com.example.recommendations_app.model.ProductRecommendation
 import com.example.recommendations_app.model.ProductsResponse
 import com.example.recommendations_app.model.Questionnaire
 import com.example.recommendations_app.model.RecommendationsResponse
@@ -33,6 +34,12 @@ interface API {
         @Query("user_id") userId: String?
     ): Call<UserPreferencesResponse>
 
+    @POST("/recommendationToDB")
+    suspend fun postRecommendations(
+        @Header("Authorization") authToken: String?,
+        @Body survey: List<ProductRecommendation>
+    ): Call<RecommendationsResponse>
+
     @GET("/products")
     fun getProducts(
         @Header("Authorization") token: String? = null,
@@ -57,6 +64,14 @@ interface API {
         @Header("Authorization") token: String?,
         @Path("id") productId: String?
     ): Response<Unit>
+
+    @GET("/favorites")
+    fun getFavorites(
+        @Header("Authorization") token: String? = null,
+        @Query("page") page: Int,
+        @Query("per_page") perPage: Int,
+        @Query("search") search: String? = null
+    ): Call<ProductsResponse>
 
     @POST("/register")
     fun registerUser(@Body request: RegisterRequest): Call<RegisterResponse>

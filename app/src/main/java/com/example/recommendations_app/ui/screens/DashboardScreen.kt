@@ -38,19 +38,42 @@ fun DashboardScreen(
                 )
 
                 if (viewModel.isLoggedIn) {
-                    NavigationDrawerItem(label = { Text("Profile Settings") }, selected = false, onClick = { /* Navigate to Profile */ })
-                    NavigationDrawerItem(label = { Text("Recommendation History") }, selected = false, onClick = { /* Navigate to Settings */ })
-                    NavigationDrawerItem(label = { Text("Favorites") }, selected = false, onClick = { /* Navigate to Settings */ })
-                    NavigationDrawerItem(label = { Text("Export Data") }, selected = false, onClick = { /* Navigate to Export */ })
-                    NavigationDrawerItem(label = { Text("App Settings") }, selected = false, onClick = { /* Navigate to Settings */ })
+                    NavigationDrawerItem(label = { Text("Recommendation History") }, selected = false,
+                        onClick = {
+                            onNavigate(Routes.RecommendationsHistory)
+                        })
+
+                    NavigationDrawerItem(label = { Text("Favorites") }, selected = false,
+                        onClick = {
+                            onNavigate(Routes.Favorites)
+                        })
+
+                    NavigationDrawerItem(label = { Text("Export Data") }, selected = false,
+                        onClick = {
+                            onNavigate(Routes.ExportData)
+                        })
+
+                    NavigationDrawerItem(label = { Text("App Settings") }, selected = false,
+                        onClick = {
+                            onNavigate(Routes.Settings)
+                        })
+
                     NavigationDrawerItem(label = { Text("Logout") }, selected = false,
                         onClick = {
                         viewModel.logout()
                         onNavigate(Routes.Dashboard)
                         })
+
                 } else {
-                    NavigationDrawerItem(label = { Text("Login") }, selected = false, onClick = {  onNavigate(Routes.Login) })
-                    NavigationDrawerItem(label = { Text("Register") }, selected = false, onClick = { onNavigate(Routes.Register) })
+                    NavigationDrawerItem(label = { Text("Login") }, selected = false,
+                        onClick = {
+                            onNavigate(Routes.Login)
+                        })
+
+                    NavigationDrawerItem(label = { Text("Register") }, selected = false,
+                        onClick = {
+                            onNavigate(Routes.Register)
+                        })
                 }
             }
         }

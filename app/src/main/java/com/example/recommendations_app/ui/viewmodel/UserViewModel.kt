@@ -2,15 +2,18 @@ package com.example.recommendations_app.ui.viewmodel
 
 import android.util.Log
 import android.util.Patterns
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.recommendations_app.data.RetrofitClient
 import com.example.recommendations_app.model.LoginRequest
 import com.example.recommendations_app.model.ProductRecommendation
 import com.example.recommendations_app.model.Questionnaire
+import com.example.recommendations_app.model.RecommendationHistory
 import com.example.recommendations_app.model.RecommendationsResponse
 import com.example.recommendations_app.model.RegisterRequest
 import com.example.recommendations_app.model.UserData
@@ -40,7 +43,8 @@ class UserViewModel() : ViewModel() {
         get() = currentUser != null
 
     private val _userPreferences = MutableStateFlow<UserPreferences?>(null)
-    val userPreferences: StateFlow<UserPreferences?> = _userPreferences.asStateFlow()
+    val userPreferences: StateFlow<UserPreferences?> = _userPreferences.asStateFlow() //these refer to the preferences from the questionnaire and saved in the user_data column
+    var userRecommendations by mutableStateOf<List<ProductRecommendation>>(emptyList()) //for passing them for db and export
 
     fun logout() {
         currentUser = null
@@ -167,21 +171,9 @@ class UserViewModel() : ViewModel() {
                     }
 
                     _userPreferences.value = parsedData
-
-//                    launch(Dispatchers.Main) {
-//                        isLoading = false
-//                    }
-//                } else {
-//                    launch(Dispatchers.Main) {
-//                        isLoading = false
-//                        println("Failed to load previous responses")
-//                    }
                 }
             } catch (e: Exception) {
-//                launch(Dispatchers.Main) {
-//                    isLoading = false
                     Log.e(null, "Network error: ${e.localizedMessage}")
-//                }
             } finally {
                 isLoading = false
             }
@@ -225,6 +217,55 @@ class UserViewModel() : ViewModel() {
                     onError("Network failure: ${t.localizedMessage}")
                 }
             })
+    }
+
+    //todo: check if works/correct
+    suspend fun postRecommendations(
+        onSuccess: () -> Unit = {},
+        onError: (String) -> Unit
+    ) {
+        val jwtToken = currentUser?.jwt
+        if (jwtToken == null) {
+            onError("User not logged in")
+            return
+        }
+
+        val authHeader = "Bearer $jwtToken"
+
+        RetrofitClient.instance.postRecommendations(authHeader, userRecommendations)
+            .enqueue(object : Callback<RecommendationsResponse> {
+                override fun onResponse(
+                    call: Call<RecommendationsResponse>,
+                    response: Response<RecommendationsResponse>
+                ) {
+                    val errorBody = response.errorBody()?.string()
+                    val rawJson = response.body()
+
+                    Log.i(null, "Response code: ${response.code()}")
+                    Log.i(null, "Is body null? ${rawJson == null}")
+
+                    if (response.isSuccessful && response.body()?.status == "success") {
+                        onSuccess()
+                    } else {
+                        Log.e(null, "Full error: $errorBody")
+                        onError("Error: ${response.code()}")
+                    }
+                }
+
+                override fun onFailure(call: Call<RecommendationsResponse>, t: Throwable) {
+                    onError("Network failure: ${t.localizedMessage}")
+                }
+            })
+    }
+
+    //for getting the recommendation history
+    private val _recommendationHistory = MutableStateFlow<List<RecommendationHistory>>(emptyList())
+    val recommendationHistory: StateFlow<List<RecommendationHistory>> = _recommendationHistory.asStateFlow()
+
+    fun fetchRecommendationHistory(userId: String) {
+        viewModelScope.launch {
+
+        }
     }
 }
 

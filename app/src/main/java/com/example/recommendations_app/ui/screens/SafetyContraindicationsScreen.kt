@@ -22,11 +22,39 @@ fun SafetyContraindicationsScreen(onBackClick: () -> Unit) { //todo: put this on
     var selectedTabIndex by remember { mutableIntStateOf(0) }
 
     val safetyContraindications = listOf( //todo: add more
-        SafetyContraindication("Sunscreen Usage", ""),
-        SafetyContraindication("Exfoliant & Retinoids Usage", ""),
-        SafetyContraindication("Acne Factors", ""),
-        SafetyContraindication("Allergies", ""),
-        SafetyContraindication("Cleansing", "")
+        SafetyContraindication(
+            "Sunscreen Usage",
+            "It is generally advised to use sunscreen daily, for both aging protection and burns. " +
+                    "However, some formulas may trigger breakout if they contain ingredients like oils, or contact dermatitis " +
+                    "may be caused by others such as oxybenzone sunscreen filter. People with sensitive skin can choose products " +
+                    "that contain physical filters like zinc oxide to avoid irritation and other problems."
+        ),
+        SafetyContraindication(
+            "Exfoliant & Retinoids Usage",
+            "Chemical exfoliants like AHA & BHA and retinoids are strong active ingredients that speed up cell turnover " +
+                    "and help smooth skin texture or improve acne. It is best to avoid them if there are problems with the skin barrier," +
+                    " after dermatological procedures, inflammation and certain conditions. Sunscreen use is also required to protect the " +
+                    "sensitized skin."
+        ),
+        SafetyContraindication(
+            "Acne Factors",
+            "Acne is a condition in many that compromises they types of products people can use. A lot of ingredients can be " +
+                    "comedogenic or trigger acne in other ways. Oils and occlusive creams have to be avoided most of the time. Treatments that " +
+                    "cause excessive dryness to the skin also have to be avoided often, since overdrying may cause excess sebum protection " +
+                    "and other issues."
+        ),
+        SafetyContraindication(
+            "Allergies",
+            "Like other products and consummables, skincare products also may contain ingredients that cause allergies to some. " +
+                    "A good tactic when trying a new product is to patch test first, to monitor the skin's reaction to the product on an area " +
+                    "other than the face. It is crucial to not ignore any allergies already known when purchasing a product."
+        ),
+        SafetyContraindication(
+            "Cleansing",
+            "Proper cleansing is importance since it removes environmental dirt, excess sebum, product residue and others. " +
+                    "However, it is better to avoid hash products like alkaline soaps, scrubs, and often sulfates in products. Over-cleansing " +
+                    "can strip the skin from the necessary amount of sebum, cause irritation and breakouts, and disrupt the skin barrier."
+        )
     )
 
     Scaffold(

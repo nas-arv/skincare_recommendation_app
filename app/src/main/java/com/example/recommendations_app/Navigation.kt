@@ -1,22 +1,32 @@
 package com.example.recommendations_app
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.recommendations_app.model.Product
 import com.example.recommendations_app.ui.viewmodel.ProductViewModel
 import com.example.recommendations_app.ui.screens.BrowseProductsScreen
 import com.example.recommendations_app.ui.screens.DashboardScreen
 import com.example.recommendations_app.ui.screens.sidebar.LoginScreen
 import com.example.recommendations_app.ui.screens.PopularIngredientsScreen
 import com.example.recommendations_app.ui.screens.ProductEntryScreen
+import com.example.recommendations_app.ui.screens.ProductPreviewScreen
 import com.example.recommendations_app.ui.screens.QuestionnaireScreen
 import com.example.recommendations_app.ui.screens.RecommendationResultsScreen
 import com.example.recommendations_app.ui.screens.sidebar.RegisterScreen
 import com.example.recommendations_app.ui.screens.RoutineBasicsScreen
 import com.example.recommendations_app.ui.screens.SafetyContraindicationsScreen
 import com.example.recommendations_app.ui.screens.SkinConcernsScreen
+import com.example.recommendations_app.ui.screens.sidebar.AppSettingsScreen
+import com.example.recommendations_app.ui.screens.sidebar.ExportDataScreen
+import com.example.recommendations_app.ui.screens.sidebar.FavoritesScreen
+import com.example.recommendations_app.ui.screens.sidebar.RecommendationsHistoryScreen
 import com.example.recommendations_app.ui.viewmodel.ResultViewModel
 import com.example.recommendations_app.ui.viewmodel.UserViewModel
 
@@ -33,6 +43,10 @@ object Routes {
     const val RecommendationResults = "recommendation_results"
     const val Login = "login"
     const val Register = "register"
+    const val Favorites = "favorites"
+    const val Settings = "settings"
+    const val ExportData = "export_data"
+    const val RecommendationsHistory = "recommendations_history"
 }
 
 @Composable
@@ -40,6 +54,8 @@ fun MainNavigation() {
     val navController = rememberNavController()
     val recsViewModel: ResultViewModel = viewModel()
     val usersViewModel: UserViewModel = viewModel()
+    val productsViewModel: ProductViewModel = viewModel()
+    var selectedProduct by remember { mutableStateOf<Product?>(null) }
 
     NavHost(navController = navController, startDestination = Routes.Dashboard) {
         composable(Routes.Dashboard) {
@@ -78,12 +94,11 @@ fun MainNavigation() {
             )
         }
         composable(Routes.BrowseProducts) {
-            val viewModel: ProductViewModel = viewModel()
-
             BrowseProductsScreen(
-                viewModel = viewModel,
+                viewModel = productsViewModel,
                 onBackClick = { navController.popBackStack() },
-                onProductClick = { clickedProduct ->
+                onProductClick = { product ->
+                    selectedProduct = product
                     navController.navigate(Routes.ProductPreview)
                 }
             )
@@ -95,17 +110,15 @@ fun MainNavigation() {
             )
         }
         composable(Routes.ProductPreview) {
-//            val viewModel: ProductViewModel = viewModel()
-//            val product = viewModel.selectedProduct
-//
-//            ProductPreviewScreen(
-//                product = product,
-//                onBackClick = { navController.popBackStack() }
-//            ) todo: fix for navigation from browse
+            ProductPreviewScreen(
+                product = selectedProduct,
+                onBackClick = { navController.popBackStack() }
+            )
         }
         composable(Routes.RecommendationResults) {
             RecommendationResultsScreen(
                 viewModel = recsViewModel,
+                userViewModel = usersViewModel,
                 onNavigate = { route -> navController.navigate(route) }
             )
         }
@@ -122,6 +135,28 @@ fun MainNavigation() {
                 onNavigate = { route -> navController.navigate(route) },
                 onBackClick = { navController.popBackStack() }
             )
+        }
+        composable(Routes.Favorites) {
+            FavoritesScreen(
+                viewModel = productsViewModel,
+                onBackClick = { navController.popBackStack() },
+                onProductClick = { product ->
+                    selectedProduct = product
+                    navController.navigate(Routes.ProductPreview)
+                }
+            )
+        }
+        composable(Routes.Settings) {
+            AppSettingsScreen(
+                viewModel = usersViewModel,
+                onBackClick = { navController.popBackStack() }
+            )
+        }
+        composable(Routes.ExportData) {
+            ExportDataScreen()
+        }
+        composable(Routes.RecommendationsHistory) {
+            RecommendationsHistoryScreen()
         }
     }
 }

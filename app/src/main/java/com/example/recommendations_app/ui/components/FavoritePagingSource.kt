@@ -1,0 +1,61 @@
+package com.example.recommendations_app.ui.components
+
+import androidx.paging.PagingSource
+import androidx.paging.PagingState
+import com.example.recommendations_app.data.API
+import com.example.recommendations_app.model.Product
+import com.example.recommendations_app.model.UserSession
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+class FavoritePagingSource(
+    private val api: API,
+    private val query: String
+) : PagingSource<Int, Product>() {
+
+    override fun getRefreshKey(state: PagingState<Int, Product>): Int? {
+        return state.anchorPosition?.let { anchorPosition ->
+            state.closestPageToPosition(anchorPosition)?.prevKey?.plus(1)
+                ?: state.closestPageToPosition(anchorPosition)?.nextKey?.minus(1)
+        }
+    }
+
+    override suspend fun load(params: LoadParams<Int>): LoadResult<Int, Product> {
+        val page = params.key ?: 1
+        val pageSize = params.loadSize
+
+        return try {
+            val jwtToken = UserSession.jwtToken
+            val authHeader = if (!jwtToken.isNullOrEmpty()) "Bearer $jwtToken" else null
+
+            val response = withContext(Dispatchers.IO) {
+                api.getFavorites(
+                    token = authHeader,
+                    page = page,
+                    perPage = pageSize,
+                    search = query.ifEmpty { null }
+                ).execute()
+            }
+
+            if (response.isSuccessful && response.body() != null) {
+                val allFavorites = response.body()!!.products
+
+                val nextKey = if (allFavorites.isEmpty() || allFavorites.size < pageSize) {
+                    null
+                } else {
+                    page + 1
+                }
+
+                LoadResult.Page(
+                    data = allFavorites,
+                    prevKey = if (page == 1) null else page - 1,
+                    nextKey = nextKey
+                )
+            } else {
+                LoadResult.Error(Exception("Failed to fetch favorites: ${response.message()}"))
+            }
+        } catch (e: Exception) {
+            LoadResult.Error(e)
+        }
+    }
+}
