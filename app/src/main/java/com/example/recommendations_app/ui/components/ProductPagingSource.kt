@@ -1,5 +1,6 @@
 package com.example.recommendations_app.ui.components
 
+import android.util.Log
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import com.example.recommendations_app.data.API
@@ -52,9 +53,11 @@ class ProductPagingSource(
                     nextKey = nextKey
                 )
             } else {
+                Log.e("Paging crash", "HTTP failure code: ${response.code()}")
                 LoadResult.Error(Exception("Failed to fetch products: ${response.message()}"))
             }
         } catch (e: Exception) {
+            Log.e("Paging crash", "Exception in paging source", e)
             LoadResult.Error(e)
         }
     }

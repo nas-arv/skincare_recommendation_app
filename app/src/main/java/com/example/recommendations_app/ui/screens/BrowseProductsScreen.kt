@@ -10,10 +10,6 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -30,7 +26,7 @@ import com.example.recommendations_app.ui.viewmodel.ProductViewModel
 fun BrowseProductsScreen(
     viewModel: ProductViewModel = viewModel(),
     onBackClick: () -> Unit,
-    onProductClick: (Product) -> Unit //onProductClick: (Int, String) -> Unit
+    onProductClick: (Product) -> Unit
 ) {
     val pagingItems = viewModel.productPager.collectAsLazyPagingItems()
 
@@ -92,10 +88,10 @@ fun BrowseProductsScreen(
                                 product = product,
                                 onClick = {
                                     onProductClick(product)
-                                },
-                                onFavoriteClick = { selectedProduct ->
-                                    viewModel.toggleFavorite(selectedProduct)
                                 }
+//                                onFavoriteClick = { selectedProduct ->
+//                                    viewModel.toggleFavorite(selectedProduct)
+//                                }
                             )
                         }
                     }
@@ -133,8 +129,8 @@ fun BrowseProductsScreen(
 @Composable
 fun ProductCard(
     product: Product,
-    onClick: () -> Unit,
-    onFavoriteClick: (Product) -> Unit
+    onClick: () -> Unit
+//    onFavoriteClick: (Product) -> Unit
 ) {
     Card(
         onClick = onClick,
@@ -154,15 +150,15 @@ fun ProductCard(
             )
         }
         // add heart for checking favorite products by user
-        IconToggleButton(
-            checked = product.is_favorite,
-            onCheckedChange = { onFavoriteClick(product) }
-        ) {
-            Icon(
-                imageVector = if (product.is_favorite) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
-                contentDescription = if (product.is_favorite) "Remove from favorites" else "Add to favorites",
-                tint = if (product.is_favorite) Color(0xFFBA88FF) else MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
+//        IconToggleButton(
+//            checked = product.is_favorite,
+//            onCheckedChange = { onFavoriteClick(product) }
+//        ) {
+//            Icon(
+//                imageVector = if (product.is_favorite) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
+//                contentDescription = if (product.is_favorite) "Remove from favorites" else "Add to favorites",
+//                tint = if (product.is_favorite) Color(0xFFBA88FF) else MaterialTheme.colorScheme.onSurfaceVariant
+//            )
+//        }
     }
 }

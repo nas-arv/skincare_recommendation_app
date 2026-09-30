@@ -51,16 +51,6 @@ fun RecommendationResultsScreen(
         }
     }
 
-//    LaunchedEffect(fetchedPreferences) {
-//        fetchedPreferences?.let { preferences ->
-//            skinTone = preferences.skinTone
-//            skinType = preferences.skinType
-//            productType = preferences.productType
-//            skinConcerns = preferences.skinConcerns
-//            priceRange = preferences.priceRange
-//        }
-//    }
-
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(

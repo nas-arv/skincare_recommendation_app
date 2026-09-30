@@ -199,7 +199,6 @@ class UserViewModel() : ViewModel() {
                     call: Call<RecommendationsResponse>,
                     response: Response<RecommendationsResponse>
                 ) {
-                    val errorBody = response.errorBody()?.string() // time to debug lol
                     val rawJson = response.body()
 
                     Log.i(null, "Response code: ${response.code()}")
@@ -208,6 +207,7 @@ class UserViewModel() : ViewModel() {
                     if (response.isSuccessful && response.body()?.status == "success") {
                         response.body()?.recommendations?.let { onSuccess(it) }
                     } else {
+                        val errorBody = response.errorBody()?.string() // time to debug lol
                         Log.e(null, "Full error: $errorBody")
                         onError("Error: ${response.code()}")
                     }

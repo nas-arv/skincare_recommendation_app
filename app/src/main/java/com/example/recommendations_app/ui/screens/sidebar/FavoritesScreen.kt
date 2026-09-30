@@ -88,9 +88,9 @@ fun FavoritesScreen(
                                 onClick = {
                                     onProductClick(product)
                                 },
-                                onRemoveFavoriteClick = { selectedProduct ->
-                                    viewModel.toggleFavorite(selectedProduct)
-                                }
+//                                onRemoveFavoriteClick = { selectedProduct ->
+//                                    viewModel.toggleFavorite(selectedProduct)
+//                                }
                             )
                         }
                     }
@@ -122,7 +122,7 @@ fun FavoritesScreen(
 fun FavoriteCard(
     product: Product,
     onClick: () -> Unit,
-    onRemoveFavoriteClick: (Product) -> Unit
+//    onRemoveFavoriteClick: (Product) -> Unit
 ) {
     Card(
         onClick = onClick,
@@ -141,14 +141,14 @@ fun FavoriteCard(
                 color = MaterialTheme.colorScheme.secondary
             )
         }
-        IconButton(
-            onClick = { onRemoveFavoriteClick(product)}
-        ) {
-            Icon(
-                imageVector = Icons.Default.Delete,
-                contentDescription = "Remove from favorites",
-                tint = Color(0xFFBA88FF)
-            )
-        }
+//        IconButton(
+//            onClick = { onRemoveFavoriteClick(product)}
+//        ) {
+//            Icon(
+//                imageVector = Icons.Default.Delete,
+//                contentDescription = "Remove from favorites",
+//                tint = Color(0xFFBA88FF)
+//            )
+//        }
     }
 }

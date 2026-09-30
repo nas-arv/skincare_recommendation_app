@@ -79,31 +79,31 @@ class ProductViewModel() : ViewModel() {
         selectedProduct = null
     }
 
-    fun toggleFavorite(product: Product) {
-        val productId = product.id ?: return
-
-        val jwtToken = UserSession.jwtToken
-        if (jwtToken == null) {
-            Log.e("ProductViewModel", "User not logged in")
-            return
-        }
-
-        val authHeader = "Bearer $jwtToken"
-
-        viewModelScope.launch {
-            try {
-                val response = if (product.is_favorite) {
-                    RetrofitClient.instance.removeFavorite(authHeader, productId)
-                } else {
-                    RetrofitClient.instance.addFavorite(authHeader, productId)
-                }
-
-                if (response.isSuccessful) {
-                    _searchFlow.value = searchQuery
-                }
-            } catch (e: Exception) {
-                Log.e(null, "Toggle favorite failed", e)
-            }
-        }
-    }
+//    fun toggleFavorite(product: Product) {
+//        val productId = product.id ?: return
+//
+//        val jwtToken = UserSession.jwtToken
+//        if (jwtToken == null) {
+//            Log.e("ProductViewModel", "User not logged in")
+//            return
+//        }
+//
+//        val authHeader = "Bearer $jwtToken"
+//
+//        viewModelScope.launch {
+//            try {
+//                val response = if (product.is_favorite) {
+//                    RetrofitClient.instance.removeFavorite(authHeader, productId)
+//                } else {
+//                    RetrofitClient.instance.addFavorite(authHeader, productId)
+//                }
+//
+//                if (response.isSuccessful) {
+//                    _searchFlow.value = searchQuery
+//                }
+//            } catch (e: Exception) {
+//                Log.e(null, "Toggle favorite failed", e)
+//            }
+//        }
+//    }
 }

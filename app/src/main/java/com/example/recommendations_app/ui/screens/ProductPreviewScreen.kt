@@ -87,7 +87,7 @@ fun ProductPreviewScreen(
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = product.rating,
+                        text = product.rating.toString(),
                     )
                 }
 
@@ -98,21 +98,7 @@ fun ProductPreviewScreen(
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = product.size
-                    )
-                }
-
-                Row {
-                    Text(
-                        text = "Ingredients: ",
-                        color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        text = product.ingredients
-                            .replace("[", "")
-                            .replace("]", "")
-                            .replace("'", "")
+                        text = product.size.toString()
                     )
                 }
 

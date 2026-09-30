@@ -47,8 +47,6 @@ fun QuestionnaireScreen(
     val currentUserId = userViewModel.currentUser?.id
     val fetchedPreferences by userViewModel.userPreferences.collectAsStateWithLifecycle()
 
-    var products = emptyList<ProductRecommendation>() //del if it doesnt work
-
     Log.i(null, "$currentUserId")
 
     LaunchedEffect(currentUserId) {
@@ -201,8 +199,9 @@ fun QuestionnaireScreen(
 
                         userViewModel.postData(
                             survey = survey,
-                            onSuccess = { //products ->
+                            onSuccess = { products ->
                                 resViewModel.recommendationResults = products
+                                userViewModel.userRecommendations = products
                                 isLoading = false
                                 onNavigate(Routes.RecommendationResults)
                             },
@@ -212,7 +211,7 @@ fun QuestionnaireScreen(
                             }
                         )
 
-                        userViewModel.userRecommendations = products
+//                        userViewModel.userRecommendations = products
                     },
                     // button disabled while loading to prevent double-clicking
                     enabled = !isLoading && skinTone.isNotEmpty() && skinType.isNotEmpty()
