@@ -4,6 +4,6 @@ package com.example.recommendations_app.model
 object UserSession {
     var currentUser: UserData? = null
 
-    val jwtToken: String?
+    var jwtToken: String? = null
         get() = currentUser?.jwt
 }

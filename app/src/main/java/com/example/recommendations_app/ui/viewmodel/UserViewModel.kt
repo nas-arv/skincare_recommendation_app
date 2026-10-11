@@ -39,7 +39,7 @@ class UserViewModel() : ViewModel() {
     var currentUser by mutableStateOf<UserData?>(null)
         private set
 
-    val isLoggedIn: Boolean
+    var isLoggedIn: Boolean = false
         get() = currentUser != null
 
     private val _userPreferences = MutableStateFlow<UserPreferences?>(null)
@@ -47,7 +47,11 @@ class UserViewModel() : ViewModel() {
     var userRecommendations by mutableStateOf<List<ProductRecommendation>>(emptyList()) //for passing them for db and export
 
     fun logout() {
+        UserSession.jwtToken = null
+        UserSession.currentUser = null
         currentUser = null
+
+        isLoggedIn = false
     }
 
     fun register(
@@ -186,12 +190,12 @@ class UserViewModel() : ViewModel() {
         onError: (String) -> Unit
     ) {
         val jwtToken = currentUser?.jwt
-        if (jwtToken == null) {
-            onError("User not logged in")
-            return
-        }
+//        if (jwtToken == null) {
+//            onError("User not logged in")
+//            return
+//        }
 
-        val authHeader = "Bearer $jwtToken"
+        val authHeader = if (!jwtToken.isNullOrEmpty()) "Bearer $jwtToken" else null
 
         RetrofitClient.instance.getRecommendations(authHeader, survey)
             .enqueue(object : Callback<RecommendationsResponse> {

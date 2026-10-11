@@ -210,8 +210,6 @@ fun QuestionnaireScreen(
                                 Log.e(null, errorMessage)
                             }
                         )
-
-//                        userViewModel.userRecommendations = products
                     },
                     // button disabled while loading to prevent double-clicking
                     enabled = !isLoading && skinTone.isNotEmpty() && skinType.isNotEmpty()
