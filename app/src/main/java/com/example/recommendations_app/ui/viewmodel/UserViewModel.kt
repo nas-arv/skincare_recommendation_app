@@ -190,10 +190,6 @@ class UserViewModel() : ViewModel() {
         onError: (String) -> Unit
     ) {
         val jwtToken = currentUser?.jwt
-//        if (jwtToken == null) {
-//            onError("User not logged in")
-//            return
-//        }
 
         val authHeader = if (!jwtToken.isNullOrEmpty()) "Bearer $jwtToken" else null
 
@@ -211,7 +207,7 @@ class UserViewModel() : ViewModel() {
                     if (response.isSuccessful && response.body()?.status == "success") {
                         response.body()?.recommendations?.let { onSuccess(it) }
                     } else {
-                        val errorBody = response.errorBody()?.string() // time to debug lol
+                        val errorBody = response.errorBody()?.string() // time to debug
                         Log.e(null, "Full error: $errorBody")
                         onError("Error: ${response.code()}")
                     }
