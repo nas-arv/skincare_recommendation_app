@@ -24,13 +24,13 @@ fun RoutineBasicsScreen(onBackClick: () -> Unit) {
     val skinCareRoutineTips = listOf(
         SkinCareRoutineTip(
             "AM",
-            "The morning routine should mainly include hydration and sun protection. A simple approach would be " +
-                    "to use a lightweight moisturizer for example and a good sunscreen. Serums that do not make skin photosensitive " +
-                    "can also be used sometimes, and it good to reapply sunscreen if out for a long time."
+            "The morning routine should mainly include hydration, sun protection, and optional cleansing. A simple approach would be " +
+                    "to splash face with water, use a lightweight moisturizer for example and a good sunscreen. Serums that do not make skin photosensitive " +
+                    "can also be used sometimes, and it is good to reapply sunscreen if out for a long time."
         ),
         SkinCareRoutineTip(
             "PM",
-            "The night routine starts with cleaning or double cleaning if there is makeup and/or sunscreen." +
+            "The night routine starts with cleansing or double cleansing if there is makeup and/or sunscreen." +
                     " After cleansing treatments and serums can be applied. " +
                     "The final steps is moisturizing."
         ),
