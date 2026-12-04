@@ -124,7 +124,6 @@ fun QuestionnaireScreen(
                 AppDropdown(
                     label = "Products you're looking for",
                     options = listOf(
-                        "Body Care",
                         "Cleansers",
                         "Eye Care",
                         "Lip Balms & Treatments",
@@ -133,7 +132,7 @@ fun QuestionnaireScreen(
                         "Self Tanners",
                         "Sunscreen",
                         "Treatments",
-                        "Skincare"
+                        "Mini Size"
                     ),
                     selectedOption = productType,
                     onOptionSelected = { productType = it }
@@ -163,7 +162,16 @@ fun QuestionnaireScreen(
                         "Without Parabens",
                         "Without Phthalates",
                         "Without Mineral Oil",
-                        "Without Oxybenzone"
+                        "Without Oxybenzone",
+                        "Cruelty-Free",
+                        "Vegan",
+                        "Hydrating",
+                        "Hypoallergenic",
+                        "Good for: Acne/Blemishes",
+                        "Good for: Anti-Aging",
+                        "Good for: Redness",
+                        "Good for: Dullness/Uneven Texture",
+                        "Other"
                     ),
                     selectedOption = skinConcerns,
                     onOptionSelected = { skinConcerns = it }
@@ -181,7 +189,7 @@ fun QuestionnaireScreen(
                         value = priceRange,
                         onValueChange = { priceRange = it },
                         valueRange = 0f..200f,
-                        steps = 19
+//                        steps = 19
                     )
                 }
             }

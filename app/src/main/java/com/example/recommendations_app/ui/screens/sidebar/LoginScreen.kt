@@ -76,6 +76,7 @@ fun LoginScreen(
                     value = email,
                     onValueChange = { email = it },
                     label = { Text(text = "Enter email")},
+                    singleLine = true,
                     textStyle = MaterialTheme.typography.headlineSmall.copy(
                         color = MaterialTheme.colorScheme.primary
                     ),
@@ -88,6 +89,7 @@ fun LoginScreen(
                     value = password,
                     onValueChange = { password = it },
                     label = { Text(text = "Enter password")},
+                    singleLine = true,
                     visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     trailingIcon = {
                         val image = if (passwordVisible)
@@ -124,7 +126,7 @@ fun LoginScreen(
                 Button(
                     onClick = {
                         viewModel.login(
-                            email,
+                            email.trim(),
                             password,
                             { onNavigate(Routes.Dashboard) }
                         )

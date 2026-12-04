@@ -32,7 +32,7 @@ fun DashboardScreen(
         drawerContent = {
             ModalDrawerSheet {
                 Text(
-                    text = if (viewModel.isLoggedIn) "Welcome, ${viewModel.currentUser?.email}" else "Welcome Guest",
+                    text = "Welcome",
                     modifier = Modifier.padding(16.dp),
                     style = MaterialTheme.typography.headlineSmall
                 )
@@ -99,17 +99,23 @@ fun DashboardScreen(
             ) {
                 // section 1: recs
                 item {
-                    SectionHeader("Recommendations") // todo: fill the rest of the buttons routes
-                    DashboardButton("New Questionnaire", Icons.AutoMirrored.Filled.Assignment) {
-                        onNavigate(Routes.Questionnaire)
-                    }
                     if (viewModel.isLoggedIn) {
+                        SectionHeader("Recommendations")
+                        DashboardButton("New Questionnaire", Icons.AutoMirrored.Filled.Assignment) {
+                            onNavigate(Routes.Questionnaire) //since u need to login now
+                        }
                         DashboardButton("New Product Entry", Icons.Default.AddCircle) {
                             onNavigate(Routes.ProductEntry)
                         }
+                        DashboardButton("Browse Products", Icons.Default.Search) {
+                            onNavigate(Routes.BrowseProducts)
+                        }
                     }
-                    DashboardButton("Browse Products", Icons.Default.Search) {
-                        onNavigate(Routes.BrowseProducts)
+                    else {
+                        SectionHeader("Products List")
+                        DashboardButton("Browse Products", Icons.Default.Search) {
+                            onNavigate(Routes.BrowseProducts)
+                        }
                     }
                 }
 

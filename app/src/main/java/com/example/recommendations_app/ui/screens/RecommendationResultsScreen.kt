@@ -128,6 +128,11 @@ fun ResultCard(product: ProductRecommendation) {
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.secondary
             )
+            Text(
+                text = "$" + product.price_usd.toString(),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.secondary
+            )
         }
     }
 }

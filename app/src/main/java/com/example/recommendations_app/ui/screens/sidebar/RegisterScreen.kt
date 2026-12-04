@@ -155,8 +155,8 @@ fun RegisterScreen(
                 Button(
                     onClick = {
                         viewModel.register(
-                            username,
-                            email,
+                            username.trim(),
+                            email.trim(),
                             password,
                             confirmPassword,
                             onSuccess = {  onNavigate(Routes.Login)  }
